@@ -7,575 +7,398 @@
 <meta name="description" content="Portfolio of Kaelan Moodley, a first-year Electrical and Electronics Engineering student at Victoria University of Wellington. Robotics, sensors, electronics and testing projects.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  /* Colour themes: the picker in the header switches between these */
-  :root, :root[data-theme="green"] {
-    --paper: #EDF0EA; --grid: #D3DAD0; --ink: #17231F; --muted: #55655E;
-    --mask: #0E5A43; --mask-soft: #D5E6DC; --mask-dark: #0a4634; --on-mask: #fff;
-    --edge: #A9BAB0; --wheel: #E0262A; --rider: #17231F; --tire: #17231F; --tire-edge: transparent; --smoke: #7F8F87;
-  }
-  :root[data-theme="night"] {
-    --paper: #12171A; --grid: #1E2528; --ink: #E6ECE9; --muted: #9AA7A1;
-    --mask: #5FD3A8; --mask-soft: #1C2D27; --mask-dark: #86E3C0; --on-mask: #0B1210;
-    --edge: #3B4650; --wheel: #E0262A; --rider: #7E948A; --tire: #0B0F10; --tire-edge: #6B7A74; --smoke: #A5B0AB;
-  }
-  :root {
-    --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
-    --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background-color: var(--paper);
-    background-image:
-      linear-gradient(var(--grid) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-    background-size: 32px 32px;
-    color: var(--ink);
-    font-family: var(--body);
-    font-size: 1.0625rem;
-    line-height: 1.6;
-  }
-  a { color: var(--mask); text-underline-offset: 3px; }
-  a:focus-visible, button:focus-visible { outline: 3px solid var(--mask); outline-offset: 3px; }
-  .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+:root{--bg:#07080D;--panel:#0F1119;--ink:#EEF2FF;--muted:#9AA3BD;--a:#1F6BFF;--b:#FF9A4D;--line:#232842;--on-a:#fff}
+:root{--display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--body);transition:background .4s,color .4s}
+a{color:var(--b);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+#bar{position:fixed;top:0;left:0;height:4px;width:100%;background:linear-gradient(90deg,var(--a),var(--b));transform-origin:0 50%;transform:scaleX(0);z-index:30}
+#glow{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(520px circle at var(--mx,50%) var(--my,30%),color-mix(in srgb,var(--a) 22%,transparent),transparent 70%)}
+header.site{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:16px 24px;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.mark{font:800 1.2rem var(--display);color:var(--ink);text-decoration:none}
+nav a{margin-left:20px;color:var(--muted);text-decoration:none;font-weight:500;padding-bottom:3px;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+nav a:hover,nav a.on{color:var(--ink);border-color:var(--b)}
+main,footer{position:relative;z-index:1}
+.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;padding:40px 0}
+.hero .tag{color:var(--b);font-weight:500;margin:0 0 12px}
+.big{display:flex;flex-wrap:wrap;font:800 clamp(3.4rem,15.5vw,11rem)/.95 var(--display);letter-spacing:-.04em;margin:0 0 28px;cursor:default}
+.big span{display:inline-block;transition:transform .25s ease-out,color .25s;will-change:transform}
+.big span:hover{color:var(--b)}
+.lede{font-size:1.2rem;max-width:34em;margin:0 0 26px}
+.btn{display:inline-block;padding:12px 22px;background:var(--a);color:var(--on-a);text-decoration:none;font-weight:500;border-radius:6px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px color-mix(in srgb,var(--a) 45%,transparent)}
+.btn.alt{background:transparent;color:var(--b);border:2px solid var(--b);margin-left:8px}
+.motto{color:var(--muted);font-style:italic;margin:28px 0 0}
+section{padding:72px 0 8px}
+h2{font:800 clamp(2rem,6vw,3.4rem)/1 var(--display);letter-spacing:-.03em;margin:0 0 26px}
+h2 small{display:block;font:500 .9rem var(--body);letter-spacing:0;color:var(--b);margin-bottom:8px}
+p{margin:0 0 14px;max-width:40em}
+.entry{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:24px;margin-bottom:20px;overflow:hidden;transition:border-color .3s,transform .3s}
+.entry::before{content:"";position:absolute;inset:0;background:radial-gradient(360px circle at var(--ex,50%) var(--ey,0%),color-mix(in srgb,var(--b) 16%,transparent),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.entry:hover{border-color:var(--b)}.entry:hover::before{opacity:1}
+.entry h3{font:800 1.4rem var(--display);margin:0 0 4px}
+.meta{color:var(--muted);font-size:.95rem;margin:0 0 14px}
+.entry ul,.list{margin:0;padding-left:20px}.entry li,.list li{margin-bottom:6px}
+.skill-group{margin-bottom:20px}.skill-group h3{font-size:1rem;font-weight:500;color:var(--b);margin:0 0 8px}
+.skills{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
+.skills li{border:1px solid var(--a);padding:6px 14px;border-radius:999px;font-size:.95rem;transition:background .2s,color .2s}
+.skills li:hover{background:var(--a);color:var(--on-a)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+footer{padding:80px 0 56px}footer p{margin:0 0 8px}.small{color:var(--muted);font-size:.9rem}
+@media(max-width:560px){.btn.alt{margin:10px 0 0}nav a{margin:0 14px 0 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.big span{transition:none}#glow{display:none}}
 
-  header.site { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; flex-wrap: wrap; gap: 8px 16px; }
-  header.site .mark { font-family: var(--display); font-weight: 700; font-size: 1.25rem; text-decoration: none; color: var(--ink); }
-  nav a { margin-left: 22px; color: var(--ink); text-decoration: none; font-weight: 500; }
-  nav a:hover { color: var(--mask); text-decoration: underline; }
+/* Journey: bike rides the path as you scroll */
+.journey{height:320vh;position:relative}
+.stick{position:sticky;top:64px;height:calc(100vh - 64px);display:flex;flex-direction:column;justify-content:center}
+.stick .cap{color:var(--muted);margin:0 0 8px;text-align:center;max-width:none}
+.net{width:100%;max-height:78vh;display:block;overflow:visible}
+.net .base{fill:none;stroke:var(--line);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.net .trail{fill:none;stroke:var(--a);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px var(--a))}
+.net .pnode{fill:var(--bg);stroke:var(--a);stroke-width:2}
+.net .start rect{fill:var(--a)}.net .start text{fill:var(--on-a);font:700 12px var(--body);letter-spacing:.08em;text-anchor:middle}
+.net .ring{fill:var(--bg);stroke:var(--muted);stroke-width:2.5}
+.net .icon{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.net .lbl{font:700 11px var(--body);letter-spacing:.06em;fill:var(--ink);opacity:0;transform:scale(.5);transform-box:fill-box;transform-origin:center;transition:opacity .3s,transform .45s cubic-bezier(.34,1.56,.64,1)}
+.net .hub.on .ring{fill:var(--panel);stroke:var(--b);filter:drop-shadow(0 0 6px var(--b))}
+.net .hub.on .icon{stroke:var(--b)}
+.net .hub.on .lbl,.net .golf.on .lbl{opacity:1;transform:scale(1)}
+.net .grass{fill:var(--a);opacity:.9}.net .pole{stroke:var(--ink);stroke-width:1.6}.net .flag{fill:var(--b)}.net .ball{fill:#fff;stroke:#000;stroke-width:.8}
+.net .tire{fill:#000;stroke:var(--muted);stroke-width:1}.net .rim{fill:none;stroke:var(--b);stroke-width:2.4}.net .spoke{stroke:var(--b);stroke-width:1}.net .hubd{fill:#C9D1CC}
+.net .bw{fill:var(--b);stroke:#000;stroke-width:1.3;stroke-linejoin:round}.net .bd{fill:#000}
+.net .bred{fill:none;stroke:var(--a);stroke-width:1.6;stroke-linecap:round}.net .bgold{fill:none;stroke:var(--muted);stroke-width:2.4;stroke-linecap:round}
+.net .bsil{fill:#6B7C74;stroke:#000;stroke-width:1;stroke-linejoin:round}.net .bline{fill:none;stroke:#000;stroke-width:2.6;stroke-linecap:round}
+.net .rlimb{fill:none;stroke:var(--muted);stroke-linecap:round;stroke-linejoin:round}.net .ri{fill:var(--muted)}
+.net .rstripe{fill:none;stroke:var(--a);stroke-width:1.8;stroke-linecap:round}.net .shoe{fill:#fff;stroke:#000;stroke-width:1;stroke-linejoin:round}
+.net .rh{fill:var(--ink);stroke:#000;stroke-width:1.2}
+.net .streak{stroke:var(--a);stroke-width:2.2;stroke-linecap:round}
+@media(prefers-reduced-motion:reduce){.journey{height:auto}.stick{position:static;height:auto}}
 
-  .mode { font: 500 0.9rem var(--body); color: var(--ink); background: transparent; border: 2px solid var(--ink); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
-  .mode:hover { background: var(--mask-soft); }
-
-  .hero { padding: 40px 0 32px; }
-  .hero .tag { font-weight: 500; color: var(--mask); margin: 0 0 8px; }
-  .hero h1 {
-    font-family: var(--display); font-weight: 700;
-    font-size: clamp(2.5rem, 8.5vw, 5rem);
-    line-height: 1; letter-spacing: -0.03em; margin: 0 0 20px;
-  }
-  .hero-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
-  .hero p.lede { font-size: 1.2rem; max-width: 36em; margin: 0 0 24px; }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-  }
-  .btn { display: inline-block; padding: 12px 22px; background: var(--mask); color: var(--on-mask); text-decoration: none; font-weight: 500; border-radius: 4px; }
-  .btn:hover { background: var(--mask-dark); }
-  .btn.alt { background: transparent; color: var(--mask); border: 2px solid var(--mask); margin-left: 8px; }
-  .btn.alt:hover { background: var(--mask-soft); }
-
-  section { padding: 52px 0 4px; }
-  h2 { font-family: var(--display); font-size: 2rem; letter-spacing: -0.02em; margin: 0 0 22px; }
-  p { margin: 0 0 14px; max-width: 40em; }
-
-  .entry { background: var(--paper); border: 2px solid var(--ink); padding: 24px; margin-bottom: 22px; }
-  .entry h3 { font-family: var(--display); font-size: 1.4rem; margin: 0 0 4px; }
-  .entry .meta { color: var(--muted); font-size: 0.95rem; margin: 0 0 14px; }
-  .entry ul { margin: 0; padding-left: 20px; }
-  .entry li { margin-bottom: 6px; }
-  .entry.plain { border-width: 1px; border-color: var(--muted); }
-
-  .skill-group { margin-bottom: 18px; }
-  .skill-group h3 { font-size: 1rem; font-weight: 500; color: var(--mask); margin: 0 0 8px; }
-  .skills { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 0; list-style: none; }
-  .skills li { background: var(--mask-soft); padding: 6px 14px; border-radius: 999px; font-size: 0.95rem; }
-
-  .list-plain { padding-left: 20px; margin: 0; }
-  .list-plain li { margin-bottom: 6px; }
-
-  footer { padding: 52px 0 48px; }
-  footer p { margin: 0 0 8px; }
-  .small { color: var(--muted); font-size: 0.9rem; }
-
-  @media (max-width: 560px) {
-    .btn.alt { margin-left: 0; margin-top: 10px; }
-    nav a { margin-left: 0; margin-right: 16px; }
-    .entry { padding: 18px; }
-  }
-  /* Hero: animated journey through interests (neural-network path) */
-  .net { width: 100%; height: auto; display: block; margin: 12px 0 8px; overflow: visible; }
-  .net .web { fill: none; stroke: var(--mask); stroke-width: 1.4; opacity: 0.35; stroke-linejoin: round; }
-  .net .wnode { fill: var(--paper); stroke: var(--mask); stroke-width: 1.4; opacity: 0.7; }
-  .net .base { fill: none; stroke: var(--mask); stroke-width: 3; opacity: 0.3; stroke-linejoin: round; stroke-linecap: round; }
-  .net .trail { fill: none; stroke: var(--mask); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 5px var(--mask)); }
-  .net .pnode { fill: var(--paper); stroke: var(--mask); stroke-width: 2; }
-  .net .start rect { fill: var(--mask); }
-  .net .start text { fill: var(--on-mask); font: 700 12px var(--body); letter-spacing: 0.08em; text-anchor: middle; }
-  .net .ring { fill: var(--paper); stroke: var(--muted); stroke-width: 2.5; }
-  .net .icon { fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-  .net .lbl { font: 700 11px var(--body); letter-spacing: 0.06em; fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 4px; opacity: 0; transform: scale(0.5); transform-box: fill-box; transform-origin: center; transition: opacity 0.3s, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
-  .net .hub.on .ring { fill: var(--mask-soft); stroke: var(--mask); filter: drop-shadow(0 0 5px var(--mask)); }
-  .net .hub.on .icon { stroke: var(--mask); }
-  .net .hub.on .lbl, .net .golf.on .lbl { opacity: 1; transform: scale(1); }
-  .net .hub.on .ring { transform-box: fill-box; transform-origin: center; animation: hubpop 0.5s ease; }
-  @keyframes hubpop { 0% { transform: scale(1); } 50% { transform: scale(1.18); } 100% { transform: scale(1); } }
-  .net .mtn { fill: var(--mask-soft); stroke: var(--mask); stroke-width: 1; opacity: 0.55; }
-  .net .mtn2 { fill: var(--mask-soft); opacity: 0.45; }
-  .net .snow { fill: var(--paper); }
-  .net .lake { fill: var(--edge); opacity: 0.45; }
-  .net .pine { fill: var(--mask); opacity: 0.55; }
-  .net .grass { fill: var(--mask); opacity: 0.9; }
-  .net .pole { stroke: var(--ink); stroke-width: 1.6; }
-  .net .flag { fill: #E0262A; }
-  .net .ball { fill: #fff; stroke: var(--ink); stroke-width: 0.8; }
-  .net .puff { fill: var(--smoke); }
-  .net .streak { stroke: var(--mask); stroke-width: 2.2; stroke-linecap: round; }
-  .net .tire { fill: var(--tire); stroke: var(--tire-edge); stroke-width: 1; }
-  .net .rim { fill: none; stroke: var(--wheel); stroke-width: 2.4; }
-  .net .spoke { stroke: var(--wheel); stroke-width: 1; }
-  .net .hubd { fill: #C9D1CC; }
-  .net .bw { fill: #F7F8F6; stroke: var(--tire); stroke-width: 1.3; stroke-linejoin: round; }
-  .net .bd { fill: var(--tire); }
-  .net .bred { fill: none; stroke: var(--wheel); stroke-width: 1.4; stroke-linecap: round; }
-  .net .bgold { fill: none; stroke: #C8A24A; stroke-width: 2.4; stroke-linecap: round; }
-  .net .bsil { fill: #6B7C74; stroke: var(--tire); stroke-width: 1; stroke-linejoin: round; }
-  .net .bline { fill: none; stroke: var(--tire); stroke-width: 2.6; stroke-linecap: round; }
-  .net .rlimb { fill: none; stroke: var(--rider); stroke-linecap: round; stroke-linejoin: round; }
-  .net .ri { fill: var(--rider); }
-  .net .rarm { fill: none; stroke: #C08A63; stroke-linecap: round; }
-  .net .rstripe { fill: none; stroke: var(--mask); stroke-width: 1.8; stroke-linecap: round; }
-  .net .shoe { fill: #fff; stroke: var(--tire); stroke-width: 1; stroke-linejoin: round; }
-  .net .rh { fill: #F7F8F6; stroke: var(--tire); stroke-width: 1.2; }
-  .motto { text-align: right; max-width: none; margin: 0 0 8px; font-style: italic; color: var(--mask); font-size: 0.95rem; letter-spacing: 0.02em; }
-
+/* Bike keeps its original colours */
+.net .tire{fill:#0B0F10;stroke:#6B7A74}.net .rim,.net .bred{stroke:#E0262A}.net .spoke{stroke:#E0262A}
+.net .bw,.net .rh{fill:#F7F8F6;stroke:#0B0F10}.net .bd{fill:#0B0F10}.net .bline{stroke:#0B0F10}
+.net .bgold{stroke:#C8A24A}.net .bsil{stroke:#0B0F10}.net .shoe{stroke:#0B0F10}
+.net .rlimb{stroke:#7E948A}.net .ri{fill:#7E948A}.net .rstripe{stroke:#5FD3A8}
+.net .puff{fill:#A5B0AB}
 </style>
 </head>
 <body>
+<div id="bar"></div><div id="glow"></div>
+<header class="site">
+  <a class="mark" href="#top">Kaelan Moodley</a>
+  <nav aria-label="Main">
+    <a href="#about">About</a><a href="#projects">Projects</a><a href="#business">Business</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+  </nav>
+</header>
 
-<div class="wrap">
-  <header class="site">
-    <a class="mark" href="#top">Kaelan Moodley</a>
-    <nav aria-label="Main">
-      <a href="#about">About</a>
-      <a href="#projects">Projects</a>
-      <a href="#business">Business</a>
-      <a href="#skills">Skills</a>
-      <a href="#experience">Experience</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <button type="button" class="mode" aria-pressed="false">Night mode</button>
-  </header>
+<main id="top" class="wrap">
+  <div class="hero">
+    <p class="tag">Electrical and Electronics Engineering Student</p>
+    <h1 class="big" aria-label="Kaelan Moodley">KAELAN</h1>
+    <p class="lede">Building things that work and serve a purpose, from robots to automation.</p>
+    <div><a class="btn" href="#projects">See my projects &rarr;</a><a class="btn alt" href="#contact">Get in touch</a></div>
+    <p class="motto">Build &rarr; Learn &rarr; Explore &rarr; Freedom</p>
+  </div>
 
-  <main id="top">
-    <div class="hero">
-      <p class="tag">Electrical and Electronics Engineering Student</p>
-      <h1>Kaelan Moodley</h1>
-      <svg id="net" class="net" viewBox="0 0 1000 232" role="img" aria-label="An animated journey: a muscular rider on a sport motorbike travels a glowing path through engineering, build, food, gym, gaming and outdoors, ending at a golf green."></svg>
-
-      <div class="hero-row">
-        <div>
-          <a class="btn" href="#projects">See my projects &rarr;</a>
-          <a class="btn alt" href="#contact">Get in touch</a>
-        </div>
-        <p class="motto">Build &rarr; Learn &rarr; Explore &rarr; Freedom</p>
-      </div>
+  <section id="journey" class="journey" aria-label="Interests journey">
+    <div class="stick">
+      <p class="cap">Scroll to ride</p>
+      <svg id="net" class="net" viewBox="0 0 1000 232" role="img" aria-label="A rider on a sport motorbike travels a glowing path through engineering, build, food, gym, gaming and outdoors, ending at a golf green."></svg>
     </div>
+  </section>
 
-    <section id="about">
-      <h2>About</h2>
-      <p>I'm a first-year Electrical and Electronics Engineering student at Victoria University of Wellington, and I like building things that actually work and serve a purpose to society.</p>
-      <p>I'm also aiming to run my own business </p>
-      <p>Away from the screen, you'll find me at the gym, out on the golf course or getting outdoors. I'm a car and motorbike person, and I'll happily lose a weekend to a good TV series or movie.</p>
-      <p>Galations 5:22-26 </p>
-      <h3 style="font-family:var(--display);margin:28px 0 8px;">Education</h3>
-      <div class="entry plain">
-        <strong>Victoria University of Wellington</strong>
-        <p class="meta" style="margin-bottom:10px;">Bachelor of Engineering with Honours, Electrical and Electronics Engineering &middot; Expected graduation 2030</p>
-        <ul>
-          <li>Relevant coursework: MECA130, EEEN104, COMP102, ENGR101</li>
-          <li>Completed ENGR222, a second-year mathematics course, during first-year study</li>
-        </ul>
-      </div>
-    </section>
+  <section id="about">
+    <h2 class="rv">About</h2>
+    <p class="rv">I'm a first-year Electrical and Electronics Engineering student at Victoria University of Wellington, and I like building things that actually work and serve a purpose to society.</p>
+    <p class="rv">I'm also aiming to run my own business.</p>
+    <p class="rv">Away from the screen, you'll find me at the gym, out on the golf course or getting outdoors. I'm a car and motorbike person, and I'll happily lose a weekend to a good TV series or movie.</p>
+    <p class="rv">Galatians 5:22-26</p>
+    <h3 class="rv" style="font:800 1.4rem var(--display);margin:28px 0 12px">Education</h3>
+    <div class="entry rv">
+      <strong>Victoria University of Wellington</strong>
+      <p class="meta" style="margin-bottom:10px">Bachelor of Engineering with Honours, Electrical and Electronics Engineering &middot; Expected graduation 2030</p>
+      <ul><li>Relevant coursework: MECA130, EEEN104, COMP102, ENGR101</li><li>Completed ENGR222, a second-year mathematics course, during first-year study</li></ul>
+    </div>
+  </section>
 
-    <section id="projects">
-      <h2>Projects</h2>
-
-      <article class="entry">
-        <h3>MECA130 Maze-Navigation Robot</h3>
-        <p class="meta">Group project &middot; August 2026 to present &middot; C/C++, VEX robot</p>
-        <ul>
-          <li>Modify, debug and test C/C++ code for a VEX robot using bump, optical and distance sensors, motors and an LED touch sensor.</li>
-          <li>Work on cell-centering, colour detection, navigation logic and collision avoidance, investigating sensing problems through iterative testing.</li>
-          <li>Contribute to mission functionality: hazard avoidance, survivor and cache collection, reaching the goal and returning to the start.</li>
-          <li>Working with a breadth-first search approach to find the shortest return route.</li>
-          <li>Record changes in a shared Git repository.</li>
-        </ul>
-        <!-- TODO: add a photo or short video of the robot -->
-      </article>
-
-      <article class="entry">
-        <h3>Ruby Theft Detection System: Engineering Design Project</h3>
-        <p class="meta">Group project with two other students &middot; May to Jun 2026</p>
-        <ul>
-          <li>Developed a real-time system using a camera to continuously monitor a digitally marked region and detect when a ruby was moved.</li>
-          <li>Implemented movement detection designed to remain reliable under varying lighting conditions.</li>
-          <li>Automated incident reporting by displaying a red alert screen, printing a notification, and logging the timestamp of each detected movement.</li>
-          <li>Achieved a grade of 100% for the project.</li>
-          <li>Collaborated through a shared Git repository and wrote an individual project report.</li>
-        </ul>
-        <!-- TODO: add a screenshot or demo clip -->
-      </article>
-
-      <article class="entry">
-        <h3>Arduino Electronics Projects</h3>
-        <p class="meta">Personal learning &middot; Ongoing &middot; Freenove Ultimate Starter Kit</p>
-        <ul>
-          <li>Completed introductory projects to build practical electronics knowledge.</li>
-          <li>Automated hardware test bench (in progress): read sensor and analogue inputs, apply thresholds, report PASS/FAIL and log results over Serial, including disconnected-sensor and out-of-range cases.</li>
-          <li>Sensor monitoring and fault alarm (in progress): detect abnormal readings, trigger visual and audible alerts, and add alarm reset and recovery.</li>
-          
-        </ul>
-        <!-- TODO: add a photo of the RGB LED circuit -->
-      </article>
-    </section>
-
-    <section id="business">
-      <h2>Business</h2>
-      <p>Alongside my studies, I'm building towards running my own business. I'm starting by working with local Wellington businesses: I reach out to ask what costs them the most time, money or stress, then build something to help, such as a simple website or an automation.</p>
-      <p>My long-term goal is to combine engineering, AI and automation into a business of my own.</p>
-    </section>
-
-    <section id="skills">
-      <h2>Technical skills</h2>
-      <div class="skill-group">
-        <h3>Programming</h3>
-        <ul class="skills"><li>C/C++ (modifying and debugging existing code)</li><li>Basic independent programming</li></ul>
-      </div>
-      <div class="skill-group">
-        <h3>Electronics and hardware</h3>
-        <ul class="skills"><li>Breadboard circuit assembly</li><li>Basic wiring</li><li>Following wiring diagrams</li><li>Basic multimeter use</li><li>Oscilloscopes and function generators (introductory lab experience)</li><li>Arduino</li></ul>
-      </div>
-      <div class="skill-group">
-        <h3>Software and tools</h3>
-        <ul class="skills"><li>Git (shared repositories)</li><li>Logisim (introductory digital logic)</li><li>RDWorks V8 (laser cutting and engraving)</li></ul>
-      </div>
-    </section>
-
-    <section id="experience">
-      <h2>Work experience</h2>
-
-      <article class="entry plain">
-        <h3>Woolworths</h3>
-        <p class="meta">Permanent Part-Time Team Member &middot; March 2025 to present</p>
-        <ul>
-          <li>Work across replenishment, receiving, stockroom operations, deli, merchandising, online fulfilment and checkouts.</li>
-          <li>Follow established procedures while handling stock, fulfilling online orders and serving customers.</li>
-          <li>Adapt to different responsibilities and operational requirements across the store.</li>
-          <li>Have supervisory experience and alcohol-sale authorisation.</li>
-        </ul>
-      </article>
-
-      <article class="entry plain">
-        <h3>Sky Stadium</h3>
-        <p class="meta">Casual Hospitality Team Member &middot; August 2024 to present</p>
-        <ul>
-          <li>Work across food preparation, cooking, customer service and bartending.</li>
-          <li>Completed Hospy Savvy training to work in corporate hospitality suites.</li>
-          <li>Adapt to changing tasks and customer needs in a fast-paced event environment.</li>
-        </ul>
-      </article>
-
-      <article class="entry plain">
-        <h3>Noel Leeming</h3>
-        <p class="meta">Gateway Work Experience &middot; June to July 2024</p>
-        <ul><li>Introductory retail experience assisting customers on the shop floor and at checkouts.</li></ul>
-      </article>
-    </section>
-
-    <section id="training">
-      <h2>Training and licences</h2>
-      <ul class="list-plain">
-        <li>Full New Zealand car driver's licence</li>
-        <li>New Zealand learner motorcycle licence</li>
-        <li>Alcohol-sale authorisation through Woolworths employment</li>
-        <li>Workplace safety and food safety training</li>
-        <li>Previously completed first aid training (certification has expired)</li>
+  <section id="projects">
+    <h2 class="rv">Projects</h2>
+    <article class="entry rv">
+      <h3>MECA130 Maze-Navigation Robot</h3>
+      <p class="meta">Group project &middot; August 2026 &middot; Completed &middot; C/C++, VEX robot</p>
+      <ul>
+        <li>Modify, debug and test C/C++ code for a VEX robot using bump, optical and distance sensors, motors and an LED touch sensor.</li>
+        <li>Work on cell-centering, colour detection, navigation logic and collision avoidance, investigating sensing problems through iterative testing.</li>
+        <li>Contribute to mission functionality: hazard avoidance, survivor and cache collection, reaching the goal and returning to the start.</li>
+        <li>Used a breadth-first search approach to find the shortest return route.</li>
+        <li>Record changes in a shared Git repository.</li>
+        <li>Achieved a grade of 100% for the project.</li>
       </ul>
-      <p style="margin-top:14px;">References available on request.</p>
-    </section>
-  </main>
+      <!-- TODO: add a photo or short video of the robot -->
+    </article>
+    <article class="entry rv">
+      <h3>Ruby Theft Detection System: Engineering Design Project</h3>
+      <p class="meta">Group project with two other students &middot; May to Jun 2026</p>
+      <ul>
+        <li>Developed a real-time system using a camera to continuously monitor a digitally marked region and detect when a ruby was moved.</li>
+        <li>Implemented movement detection designed to remain reliable under varying lighting conditions.</li>
+        <li>Automated incident reporting by displaying a red alert screen, printing a notification, and logging the timestamp of each detected movement.</li>
+        <li>Achieved a grade of 100% for the project.</li>
+        <li>Collaborated through a shared Git repository and wrote an individual project report.</li>
+      </ul>
+      <!-- TODO: add a screenshot or demo clip -->
+    </article>
+    <article class="entry rv">
+      <h3>Arduino Electronics Projects</h3>
+      <p class="meta">Personal learning &middot; Ongoing &middot; Freenove Ultimate Starter Kit</p>
+      <ul>
+        <li>Completed introductory projects to build practical electronics knowledge.</li>
+        <li>Automated hardware test bench (in progress): read sensor and analogue inputs, apply thresholds, report PASS/FAIL and log results over Serial, including disconnected-sensor and out-of-range cases.</li>
+        <li>Sensor monitoring and fault alarm (in progress): detect abnormal readings, trigger visual and audible alerts, and add alarm reset and recovery.</li>
+      </ul>
+      <!-- TODO: add a photo of the RGB LED circuit -->
+    </article>
+  </section>
 
-  <footer id="contact">
-    <h2>Contact</h2>
-    <p>Email: <a href="mailto:kaelanmoodley391@gmail.com">kaelanmoodley391@gmail.com</a></p>
-    <p>GitHub: <a href="https://github.com/Kaelan535">Kaelan535</a></p>
-    <p>Based in Wellington, New Zealand.</p>
-    <!-- TODO: add your LinkedIn link here if you make a profile -->
-    <p class="small">&copy; 2026 Kaelan Moodley</p>
-  </footer>
-</div>
+  <section id="business">
+    <h2 class="rv">Business</h2>
+    <p class="rv">Alongside my studies, I'm building towards running my own business. I'm starting by working with local Wellington businesses: I reach out to ask what costs them the most time, money or stress, then build something to help, such as a simple website or an automation.</p>
+    <p class="rv">My long-term goal is to combine engineering, AI and automation into a business of my own.</p>
+  </section>
+
+  <section id="skills">
+    <h2 class="rv">Technical skills</h2>
+    <div class="skill-group rv"><h3>Programming</h3><ul class="skills"><li>C/C++ (modifying and debugging existing code)</li><li>Basic independent programming</li></ul></div>
+    <div class="skill-group rv"><h3>Electronics and hardware</h3><ul class="skills"><li>Breadboard circuit assembly</li><li>Basic wiring</li><li>Following wiring diagrams</li><li>Basic multimeter use</li><li>Oscilloscopes and function generators (introductory lab experience)</li><li>Arduino</li></ul></div>
+    <div class="skill-group rv"><h3>Software and tools</h3><ul class="skills"><li>Git (shared repositories)</li><li>Logisim (introductory digital logic)</li><li>RDWorks V8 (laser cutting and engraving)</li></ul></div>
+  </section>
+
+  <section id="experience">
+    <h2 class="rv">Work experience</h2>
+    <article class="entry rv"><h3>Woolworths</h3><p class="meta">Permanent Part-Time Team Member &middot; March 2025 to present</p>
+      <ul><li>Work across replenishment, receiving, stockroom operations, deli, merchandising, online fulfilment and checkouts.</li><li>Follow established procedures while handling stock, fulfilling online orders and serving customers.</li><li>Adapt to different responsibilities and operational requirements across the store.</li><li>Have supervisory experience and alcohol-sale authorisation.</li></ul></article>
+    <article class="entry rv"><h3>Sky Stadium</h3><p class="meta">Casual Hospitality Team Member &middot; August 2024 to present</p>
+      <ul><li>Work across food preparation, cooking, customer service and bartending.</li><li>Completed Hospy Savvy training to work in corporate hospitality suites.</li><li>Adapt to changing tasks and customer needs in a fast-paced event environment.</li></ul></article>
+    <article class="entry rv"><h3>Noel Leeming</h3><p class="meta">Gateway Work Experience &middot; June to July 2024</p>
+      <ul><li>Introductory retail experience assisting customers on the shop floor and at checkouts.</li></ul></article>
+  </section>
+
+  <section id="training">
+    <h2 class="rv">Training and licences</h2>
+    <ul class="list rv">
+      <li>Full New Zealand car driver's licence</li><li>New Zealand learner motorcycle licence</li><li>Alcohol-sale authorisation through Woolworths employment</li><li>Workplace safety and food safety training</li><li>Previously completed first aid training (certification has expired)</li>
+    </ul>
+    <p class="rv" style="margin-top:14px">References available on request.</p>
+  </section>
+</main>
+
+<footer id="contact" class="wrap">
+  <h2 class="rv">Contact</h2>
+  <p>Email: <a href="mailto:kaelanmoodley391@gmail.com">kaelanmoodley391@gmail.com</a></p>
+  <p>GitHub: <a href="https://github.com/Kaelan535">Kaelan535</a></p>
+  <p>Based in Wellington, New Zealand.</p>
+  <!-- TODO: add your LinkedIn link here if you make a profile -->
+  <p class="small">&copy; 2026 Kaelan Moodley</p>
+</footer>
 
 <script>
-/* Night mode toggle (remembers the choice on this device) */
-(function () {
-  var root = document.documentElement;
-  var btn = document.querySelector('.mode');
-  function apply(night) {
-    root.setAttribute('data-theme', night ? 'night' : 'green');
-    btn.setAttribute('aria-pressed', night ? 'true' : 'false');
-    btn.textContent = night ? 'Day mode' : 'Night mode';
+(function(){
+  var root=document.documentElement;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* hero letters */
+  var big=document.querySelector('.big'),txt=big.getAttribute('aria-label').split(' ')[0].toUpperCase();
+  big.innerHTML='';big.setAttribute('role','img');
+  var L=txt.split('').map(function(c){var s=document.createElement('span');s.textContent=c;s.setAttribute('aria-hidden','true');big.appendChild(s);return s;});
+  var mx=0.5;
+  function letters(){
+    var y=Math.min(scrollY,600),n=L.length;
+    L.forEach(function(s,i){
+      var k=(i-(n-1)/2)/n,dx=(mx-0.5)*30*(1-Math.abs(k));
+      s.style.transform='translate('+(dx+k*y*0.5).toFixed(1)+'px,'+(-y*(0.1+0.05*((i%3)+1))).toFixed(1)+'px) rotate('+(k*y*0.04).toFixed(2)+'deg)';
+    });
   }
-  var saved = null;
-  try { saved = localStorage.getItem('theme'); } catch (e) {}
-  apply(saved === 'night');
-  btn.addEventListener('click', function () {
-    var night = root.getAttribute('data-theme') !== 'night';
-    apply(night);
-    try { localStorage.setItem('theme', night ? 'night' : 'green'); } catch (e) {}
-  });
+
+  /* progress bar, nav highlight */
+  var bar=document.getElementById('bar'),links=[].slice.call(document.querySelectorAll('nav a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function onScroll(){
+    var h=document.documentElement.scrollHeight-innerHeight;
+    bar.style.transform='scaleX('+(h>0?scrollY/h:0)+')';
+    var cur=-1;secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<innerHeight*0.4)cur=i});
+    links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+    if(!reduce)letters();
+  }
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  /* cursor glow + card spotlight */
+  if(!reduce){
+    addEventListener('pointermove',function(e){
+      root.style.setProperty('--mx',e.clientX+'px');root.style.setProperty('--my',e.clientY+'px');
+      mx=e.clientX/innerWidth;letters();
+    },{passive:true});
+    document.querySelectorAll('.entry').forEach(function(c){
+      c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--ex',(e.clientX-r.left)+'px');c.style.setProperty('--ey',(e.clientY-r.top)+'px')});
+    });
+  }
+
+  /* reveal on scroll */
+  var rv=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window&&!reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:0.12});
+    rv.forEach(function(el){io.observe(el)});
+  }else rv.forEach(function(el){el.classList.add('in')});
 })();
 </script>
 <script>
-(function () {
-  var svg = document.getElementById('net');
-  if (!svg) return;
-  var NS = 'http://www.w3.org/2000/svg';
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  var ICONS = {
-    eng: '<rect x="-6" y="-6" width="12" height="12" rx="1.5"/><rect x="-2.5" y="-2.5" width="5" height="5"/><path d="M-3 -9v3M3 -9v3M-3 6v3M3 6v3M-9 -3h3M-9 3h3M6 -3h3M6 3h3"/>',
-    cod: '<rect x="-9" y="-7" width="18" height="12" rx="1.5"/><path d="M-11 8H11M-3 -4l-3 3 3 3M3 -4l3 3-3 3"/>',
-    bld: '<circle r="6.2"/><circle r="2.4"/><path d="M0 -9V-6.2M0 6.2V9M-9 0H-6.2M6.2 0H9M-6.4 -6.4L-4.4 -4.4M4.4 4.4L6.4 6.4M-6.4 6.4L-4.4 4.4M4.4 -4.4L6.4 -6.4"/>',
-    food: '<path d="M-7 -9v6c0 2 1.5 3 3 3s3-1 3-3v-6M-4 0v9M5 9V-9c4 2 5 6 4 9H5"/>',
-    gym: '<path d="M-10 -3v6M-6 -6v12M-6 0h12M6 -6v12M10 -3v6"/>',
-    study: '<rect x="-9" y="-9" width="18" height="5" rx="1"/><rect x="-9" y="-2.5" width="18" height="5" rx="1"/><rect x="-9" y="4" width="18" height="5" rx="1"/>',
-    game: '<path d="M-6.5 -5H6.5C9.5 -5 11.5 -2 12 2C12.5 6 11 8 9 8C7.5 8 6.5 7 5.5 5.5H-5.5C-6.5 7 -7.5 8 -9 8C-11 8 -12.5 6 -12 2C-11.5 -2 -9.5 -5 -6.5 -5Z"/><path d="M-7 0h4M-5 -2v4"/><circle cx="4" cy="-1" r="1"/><circle cx="7.5" cy="1.500" r="1"/>',
-    out: '<path d="M-11 8L-3 -6 1 1 4 -3 11 8z"/>'
+(function(){
+  var svg=document.getElementById('net'),journey=document.getElementById('journey');
+  if(!svg)return;
+  var NS='http://www.w3.org/2000/svg',reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ICONS={
+    eng:'<rect x="-6" y="-6" width="12" height="12" rx="1.5"/><rect x="-2.5" y="-2.5" width="5" height="5"/><path d="M-3 -9v3M3 -9v3M-3 6v3M3 6v3M-9 -3h3M-9 3h3M6 -3h3M6 3h3"/>',
+    bld:'<circle r="6.2"/><circle r="2.4"/><path d="M0 -9V-6.2M0 6.2V9M-9 0H-6.2M6.2 0H9M-6.4 -6.4L-4.4 -4.4M4.4 4.4L6.4 6.4M-6.4 6.4L-4.4 4.4M4.4 -4.4L6.4 -6.4"/>',
+    food:'<path d="M-7 -9v6c0 2 1.5 3 3 3s3-1 3-3v-6M-4 0v9M5 9V-9c4 2 5 6 4 9H5"/>',
+    gym:'<path d="M-10 -3v6M-6 -6v12M-6 0h12M6 -6v12M10 -3v6"/>',
+    game:'<path d="M-6.5 -5H6.5C9.5 -5 11.5 -2 12 2C12.5 6 11 8 9 8C7.5 8 6.5 7 5.5 5.5H-5.5C-6.5 7 -7.5 8 -9 8C-11 8 -12.5 6 -12 2C-11.5 -2 -9.5 -5 -6.5 -5Z"/><path d="M-7 0h4M-5 -2v4"/><circle cx="4" cy="-1" r="1"/><circle cx="7.5" cy="1.5" r="1"/>',
+    out:'<path d="M-11 8L-3 -6 1 1 4 -3 11 8z"/>'
   };
-  var NAMES = { eng: 'ENGINEERING', cod: 'CODING', bld: 'BUILD', food: 'FOOD', gym: 'GYM', study: 'STUDY', game: 'GAMING', out: 'OUTDOORS', golf: 'GOLF' };
+  var NAMES={eng:'ENGINEERING',bld:'BUILD',food:'FOOD',gym:'GYM',game:'GAMING',out:'OUTDOORS',golf:'GOLF'};
+  var WIDE={W:1000,H:232,scale:1.2,gap:68,hubR:22,side:false,
+    pts:[[64,112],[108,112],[150,76],[186,112],[210,152],[262,118],[314,76],[350,112],[388,140],[455,118],[525,134],[600,152],[640,112],[690,72],[732,112],[775,160],[800,112],[832,70],[868,112],[912,116],[962,118]],
+    hubs:[[2,'eng'],[6,'bld'],[8,'food'],[11,'gym'],[15,'game'],[17,'out'],[20,'golf']]};
+  var TALL={W:420,H:520,scale:.95,gap:44,hubR:22,side:true,
+    pts:[[60,34],[330,96],[90,158],[330,220],[90,282],[330,344],[90,406],[330,468]],
+    hubs:[[1,'eng'],[2,'bld'],[3,'food'],[4,'gym'],[5,'game'],[6,'out'],[7,'golf']]};
+  var WHEEL='<g class="spin"><circle class="tire" r="10"/><circle class="rim" r="6.8"/><path class="spoke" d="M-6.8 0H6.8M0 -6.8V6.8M-4.8 -4.8L4.8 4.8M-4.8 4.8L4.8 -4.8"/><circle class="hubd" r="1.7"/></g>';
+  var RIDER='<g transform="translate(-22,-10)">'+WHEEL+'</g><g transform="translate(23,-10)">'+WHEEL+'</g>'+
+    '<path class="bline" d="M-22 -10L-6 -13"/><path class="bgold" d="M23 -10L22.5 -21"/><path class="bd" d="M-7 -13H11L9 -6H-5z"/>'+
+    '<path class="bw" d="M-37 -30L-21 -27L-12 -22L-30 -21z"/>'+
+    '<path class="bw" d="M-14 -22C-8 -33 6 -35 14 -31C19 -33 25 -30 29 -26C31 -23 29 -21 25 -21L8 -14L-6 -12z"/>'+
+    '<path class="bd" d="M-4 -17L14 -19L22 -24L24 -22L12 -15L-4 -14z"/><path class="bred" d="M-5 -13L24 -20"/>'+
+    '<path class="bsil" d="M-9 -16L-30 -25L-31 -21.5L-10 -12z"/><path class="bd" d="M-25 -27L-11 -24L-13 -22L-23 -23z"/>'+
+    '<path class="rlimb" stroke-width="6.5" d="M-13 -28L-2 -22L-8 -12"/><circle class="ri" cx="-9" cy="-26" r="5"/>'+
+    '<path class="shoe" d="M-12.5 -14.5C-9 -15.5 -6 -15 -4 -13C-2.5 -12 -2.5 -10.5 -4 -10L-12 -9.8z"/>'+
+    '<path class="rlimb" stroke-width="13" d="M-13 -29L4 -41"/><circle class="ri" cx="5" cy="-42" r="7.2"/>'+
+    '<path class="rlimb" stroke-width="7" d="M5 -42L18 -33"/><circle class="ri" cx="11" cy="-39" r="5.2"/>'+
+    '<path class="rstripe" d="M13.2 -31.6L17.6 -38"/><circle class="ri" cx="18.5" cy="-33" r="2.6"/>'+
+    '<circle class="rh" cx="13" cy="-49" r="5.9"/><path class="bd" d="M14 -51.5H18.8C19 -49.5 18.5 -47.8 17 -47.2H14z"/>';
+  var SLEN=[70,44,86,54,66,38],S={mode:null,tilt:0,face:1},api=null;
 
-  var WIDE = {
-    W: 1000, H: 232, scale: 1.2, gap: 68, hubR: 22, side: false, scenery: true, travel: 9000,
-    pts: [[64,112],[108,112],[150,76],[186,112],[210,152],[262,118],[314,76],[350,112],[388,140],[455,118],[525,134],[600,152],[640,112],[690,72],[732,112],[775,160],[800,112],[832,70],[868,112],[912,116],[962,118]],
-    hubs: [[2,'eng'],[6,'bld'],[8,'food'],[11,'gym'],[15,'game'],[17,'out'],[20,'golf']],
-    decor: [
-      [[64,112],[100,150],[140,168],[210,152]], [[210,152],[250,190],[310,170],[388,140]],
-      [[388,140],[440,176],[510,190],[560,172],[600,152]], [[600,152],[650,188],[720,196],[775,160]],
-      [[775,160],[820,190],[880,168],[962,118]], [[150,76],[200,52],[250,70],[314,76]],
-      [[314,76],[360,48],[420,68],[455,118]], [[525,134],[570,96],[640,112]], [[690,72],[740,50],[790,68],[832,70]]
-    ]
-  };
-  var TALL = {
-    W: 420, H: 520, scale: 0.95, gap: 44, hubR: 22, side: true, scenery: false, travel: 9000,
-    pts: [[60,34],[330,96],[90,158],[330,220],[90,282],[330,344],[90,406],[330,468]],
-    hubs: [[1,'eng'],[2,'bld'],[3,'food'],[4,'gym'],[5,'game'],[6,'out'],[7,'golf']],
-    decor: []
-  };
+  function add(n,a,par){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);(par||svg).appendChild(e);return e}
+  function str(p){return p.map(function(q){return q[0]+','+q[1]}).join(' ')}
 
-  var WHEEL = '<g class="spin"><circle class="tire" r="10"/><circle class="rim" r="6.8"/>' +
-    '<path class="spoke" d="M-6.8 0H6.8M0 -6.8V6.8M-4.8 -4.8L4.8 4.8M-4.8 4.8L4.8 -4.8"/><circle class="hubd" r="1.7"/></g>';
-  var RIDER =
-    '<g transform="translate(-22,-10)">' + WHEEL + '</g>' +
-    '<g transform="translate(23,-10)">' + WHEEL + '</g>' +
-    '<path class="bline" d="M-22 -10L-6 -13"/>' +
-    '<path class="bgold" d="M23 -10L22.5 -21"/>' +
-    '<path class="bd" d="M-7 -13H11L9 -6H-5z"/>' +
-    '<path class="bw" d="M-37 -30L-21 -27L-12 -22L-30 -21z"/>' +
-    '<path class="bw" d="M-14 -22C-8 -33 6 -35 14 -31C19 -33 25 -30 29 -26C31 -23 29 -21 25 -21L8 -14L-6 -12z"/>' +
-    '<path class="bd" d="M-4 -17L14 -19L22 -24L24 -22L12 -15L-4 -14z"/>' +
-    '<path class="bred" d="M-5 -13L24 -20"/>' +
-    '<path class="bsil" d="M-9 -16L-30 -25L-31 -21.5L-10 -12z"/>' +
-    '<path class="bd" d="M-25 -27L-11 -24L-13 -22L-23 -23z"/>' +
-    '<path class="rlimb" stroke-width="6.5" d="M-13 -28L-2 -22L-8 -12"/>' +
-    '<circle class="ri" cx="-9" cy="-26" r="5"/>' +
-    '<path class="shoe" d="M-12.500 -14.500C-9 -15.500 -6 -15 -4 -13C-2.500 -12 -2.500 -10.500 -4 -10L-12 -9.800z"/>' +
-    '<path class="rlimb" stroke-width="13" d="M-13 -29L4 -41"/>' +
-    '<circle class="ri" cx="5" cy="-42" r="7.2"/>' +
-    '<path class="rlimb" stroke-width="7" d="M5 -42L18 -33"/>' +
-    '<circle class="ri" cx="11" cy="-39" r="5.2"/>' +
-    '<path class="rstripe" d="M13.200 -31.600L17.600 -38"/>' +
-    '<circle class="ri" cx="18.5" cy="-33" r="2.6"/>' +
-    '<circle class="rh" cx="13" cy="-49" r="5.9"/>' +
-    '<path class="ri" d="M14 -51.500H18.800C19 -49.500 18.500 -47.800 17 -47.200H14z"/>';
-
-  var SLEN = [70, 44, 86, 54, 66, 38];
-  var T_IDLE = 1500, T_HOLD = 2600, END_GAP = 34;
-  var S = { raf: 0, t0: null, mode: null, tilt: 0, face: 1, rx: 0, ry: 0, next: 0, cycle: 0 };
-
-  function add(name, attrs, parent) {
-    var e = document.createElementNS(NS, name);
-    for (var k in attrs) e.setAttribute(k, attrs[k]);
-    (parent || svg).appendChild(e);
-    return e;
-  }
-  function str(pts) { return pts.map(function (p) { return p[0] + ',' + p[1]; }).join(' '); }
-
-  function scenery() {
-    var g = add('g', { 'class': 'scene' });
-    g.innerHTML =
-      '<path class="mtn2" d="M770 120L820 66L850 92L885 42L925 88L960 62L1000 120z"/>' +
-      '<path class="mtn" d="M850 120L912 20L975 120z"/>' +
-      '<path class="snow" d="M912 20L898 50L908 44L915 55L924 45L930 52z"/>' +
-      '<ellipse class="lake" cx="925" cy="122" rx="66" ry="9"/>' +
-      '<path class="pine" d="M790 122l6-18 6 18zM802 122l6-22 6 22zM814 122l6-16 6 16zM826 122l6-20 6 20zM838 122l6-15 6 15z"/>';
-  }
-
-  function build() {
-    if (S.raf) cancelAnimationFrame(S.raf);
-    var narrow = window.innerWidth < 640;
-    var Lx = narrow ? TALL : WIDE;
-    S.t0 = null; S.tilt = 0; S.face = 1; S.next = 0; S.cycle = 0; S.mode = narrow;
-    svg.setAttribute('viewBox', '0 0 ' + Lx.W + ' ' + Lx.H);
-    while (svg.firstChild) svg.removeChild(svg.firstChild);
-    var pts = Lx.pts, i;
-
-    if (Lx.scenery) scenery();
-    Lx.decor.forEach(function (d) {
-      add('polyline', { 'class': 'web', points: str(d) });
-      d.forEach(function (p) { add('circle', { 'class': 'wnode', cx: p[0], cy: p[1], r: 3.4 }); });
-    });
-
-    var cum = [0];
-    for (i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
-    var L = cum[pts.length - 1], D = L - Lx.gap;
-
-    add('polyline', { 'class': 'base', points: str(pts) });
-    var trail = add('polyline', { 'class': 'trail', points: str(pts) });
-    trail.style.strokeDasharray = L;
-
-    var hubIdx = {};
-    Lx.hubs.forEach(function (h) { hubIdx[h[0]] = h[1]; });
-    for (i = 1; i < pts.length; i++) if (!hubIdx[i]) add('circle', { 'class': 'pnode', cx: pts[i][0], cy: pts[i][1], r: 4.5 });
-
-    var st = add('g', { 'class': 'start', transform: 'translate(' + (pts[0][0] - 24) + ',' + pts[0][1] + ')' });
-    add('rect', { x: -26, y: -11, width: 52, height: 22, rx: 11 }, st);
-    add('text', { y: 4.200 }, st).textContent = 'START';
-
-    var hubs = [], golf = null;
-    Lx.hubs.forEach(function (h) {
-      var p = pts[h[0]], k = h[1];
-      if (k === 'golf') {
-        golf = add('g', { 'class': 'golf', transform: 'translate(' + p[0] + ',' + (p[1] + 8) + ')' });
-        golf.innerHTML = '<ellipse class="grass" cx="0" cy="8" rx="34" ry="12"/><path class="pole" d="M8 8V-30"/><path class="flag" d="M8 -30l20 6-20 6z"/><circle class="ball" cx="-12" cy="7" r="2.4"/>';
-        var gl = add('text', { 'class': 'lbl', y: 34, 'text-anchor': 'middle' }, golf);
-        gl.textContent = NAMES.golf;
-        if (Lx.side) { gl.setAttribute('x', -60); gl.setAttribute('y', 12); gl.setAttribute('text-anchor', 'end'); }
+  function build(){
+    var narrow=innerWidth<640,Lx=narrow?TALL:WIDE,pts=Lx.pts,i;
+    S.mode=narrow;S.tilt=0;S.face=1;
+    svg.setAttribute('viewBox','0 0 '+Lx.W+' '+Lx.H);
+    while(svg.firstChild)svg.removeChild(svg.firstChild);
+    var cum=[0];
+    for(i=1;i<pts.length;i++)cum.push(cum[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
+    var L=cum[pts.length-1],D=L-Lx.gap;
+    add('polyline',{'class':'base',points:str(pts)});
+    var trail=add('polyline',{'class':'trail',points:str(pts)});trail.style.strokeDasharray=L;
+    var hubIdx={};Lx.hubs.forEach(function(h){hubIdx[h[0]]=h[1]});
+    for(i=1;i<pts.length;i++)if(!hubIdx[i])add('circle',{'class':'pnode',cx:pts[i][0],cy:pts[i][1],r:4.5});
+    var st=add('g',{'class':'start',transform:'translate('+(pts[0][0]-24)+','+pts[0][1]+')'});
+    add('rect',{x:-26,y:-11,width:52,height:22,rx:11},st);add('text',{y:4.2},st).textContent='START';
+    var hubs=[],golf=null;
+    Lx.hubs.forEach(function(h){
+      var p=pts[h[0]],k=h[1];
+      if(k==='golf'){
+        golf=add('g',{'class':'golf',transform:'translate('+p[0]+','+(p[1]+8)+')'});
+        golf.innerHTML='<ellipse class="grass" cx="0" cy="8" rx="34" ry="12"/><path class="pole" d="M8 8V-30"/><path class="flag" d="M8 -30l20 6-20 6z"/><circle class="ball" cx="-12" cy="7" r="2.4"/>';
+        var gl=add('text',{'class':'lbl',y:34,'text-anchor':'middle'},golf);gl.textContent=NAMES.golf;
+        if(Lx.side){gl.setAttribute('x',-60);gl.setAttribute('y',12);gl.setAttribute('text-anchor','end')}
         return;
       }
-      var g = add('g', { 'class': 'hub', transform: 'translate(' + p[0] + ',' + p[1] + ')' });
-      add('circle', { 'class': 'ring', r: Lx.hubR }, g);
-      var ic = add('g', { 'class': 'icon', transform: 'scale(1.2)' }, g);
-      ic.innerHTML = ICONS[k];
-      var t = add('text', { 'class': 'lbl' }, g);
-      t.textContent = NAMES[k];
-      if (Lx.side) {
-        var right = p[0] < Lx.W / 2;
-        t.setAttribute('x', right ? Lx.hubR + 10 : -(Lx.hubR + 10));
-        t.setAttribute('y', 4);
-        t.setAttribute('text-anchor', right ? 'start' : 'end');
-      } else {
-        t.setAttribute('y', Lx.hubR + 17);
-        t.setAttribute('text-anchor', 'middle');
-      }
-      hubs.push({ g: g, at: cum[h[0]] });
+      var g=add('g',{'class':'hub',transform:'translate('+p[0]+','+p[1]+')'});
+      add('circle',{'class':'ring',r:Lx.hubR},g);
+      add('g',{'class':'icon',transform:'scale(1.2)'},g).innerHTML=ICONS[k];
+      var t=add('text',{'class':'lbl'},g);t.textContent=NAMES[k];
+      if(Lx.side){var r=p[0]<Lx.W/2;t.setAttribute('x',r?Lx.hubR+10:-(Lx.hubR+10));t.setAttribute('y',4);t.setAttribute('text-anchor',r?'start':'end')}
+      else{t.setAttribute('y',Lx.hubR+17);t.setAttribute('text-anchor','middle')}
+      hubs.push({g:g,at:cum[h[0]]});
     });
+    var puffs=[];for(i=0;i<46;i++)puffs.push({el:add('circle',{'class':'puff',r:1,cx:0,cy:0,opacity:0}),on:false,born:0,life:1,x:0,y:0,r0:2,grow:8,vx:0,vy:0,a0:.4});
+    S.puffs=puffs;S.sc=Lx.scale;S.rx=0;S.ry=0;
+    var rider=add('g',{'class':'rider'}),sg=add('g',{},rider),streaks=[];
+    [-46,-38,-30,-22,-14,-6].forEach(function(y){streaks.push(add('line',{'class':'streak',x1:-40,y1:y,x2:-90,y2:y,opacity:0},sg))});
+    add('g',{},rider).innerHTML=RIDER;
+    var spins=rider.querySelectorAll('.spin');
 
-    var puffs = [];
-    if (!reduce) {
-      for (i = 0; i < 46; i++) {
-        puffs.push({ el: add('circle', { 'class': 'puff', r: 1, cx: 0, cy: 0, opacity: 0 }), on: false, born: 0, life: 1, x: 0, y: 0, r0: 2, grow: 8, vx: 0, vy: 0, a0: 0.4 });
+    api=function(p,ts,moving,extra){
+      var d=Math.max(0,Math.min(1,p))*D;
+      trail.style.strokeDashoffset=L-d;
+      var s=0;while(s<pts.length-2&&d>cum[s+1])s++;
+      var f=(d-cum[s])/(cum[s+1]-cum[s]),dx=pts[s+1][0]-pts[s][0],dy=pts[s+1][1]-pts[s][1];
+      var x=pts[s][0]+dx*f,y=pts[s][1]+dy*f,face=dx>=0?1:-1;S.rx=x;S.ry=y;
+      var target=(face===1?Math.atan2(dy,dx):Math.atan2(-dy,-dx))*90/Math.PI;
+      if(face!==S.face){S.face=face;S.tilt=target}else S.tilt+=(target-S.tilt)*.15;
+      rider.setAttribute('transform','translate('+x.toFixed(1)+','+y.toFixed(1)+') rotate('+S.tilt.toFixed(1)+') scale('+(face*Lx.scale)+','+Lx.scale+')');
+      var sp='rotate('+((d*360/62.8)+(extra||0)).toFixed(1)+')';
+      for(var k=0;k<spins.length;k++)spins[k].setAttribute('transform',sp);
+      for(k=0;k<streaks.length;k++){
+        streaks[k].setAttribute('x2',(-40-(moving?SLEN[k]*(.65+.35*Math.sin(ts*.02+k*1.7)):0)).toFixed(1));
+        streaks[k].setAttribute('opacity',moving?.55:0);
       }
-    }
-    function emit(ts, x, y, o) {
-      var q = null, oldest = puffs[0], k;
-      for (k = 0; k < puffs.length; k++) {
-        if (!puffs[k].on) { q = puffs[k]; break; }
-        if (puffs[k].born < oldest.born) oldest = puffs[k];
-      }
-      q = q || oldest;
-      q.on = true; q.born = ts; q.x = x; q.y = y;
-      q.life = o.life; q.r0 = o.r0; q.grow = o.grow; q.vx = o.vx; q.vy = o.vy; q.a0 = o.a0;
-    }
-    function stepPuffs(ts) {
-      for (var k = 0; k < puffs.length; k++) {
-        var q = puffs[k];
-        if (!q.on) continue;
-        var u = (ts - q.born) / q.life;
-        if (u >= 1) { q.on = false; q.el.setAttribute('opacity', 0); continue; }
-        q.el.setAttribute('cx', (q.x + q.vx * (ts - q.born)).toFixed(1));
-        q.el.setAttribute('cy', (q.y + q.vy * (ts - q.born)).toFixed(1));
-        q.el.setAttribute('r', (q.r0 + q.grow * u).toFixed(1));
-        q.el.setAttribute('opacity', (q.a0 * (1 - u) * (1 - u)).toFixed(3));
-      }
-    }
-    function world(lx, ly) {
-      var ang = S.tilt * Math.PI / 180, sx = S.face * Lx.scale * lx, sy = Lx.scale * ly;
-      return { x: S.rx + sx * Math.cos(ang) - sy * Math.sin(ang), y: S.ry + sx * Math.sin(ang) + sy * Math.cos(ang) };
-    }
-
-    var rider = add('g', { 'class': 'rider' });
-    var streakG = add('g', {}, rider), streaks = [], ys = [-46, -38, -30, -22, -14, -6];
-    ys.forEach(function (y) { streaks.push(add('line', { 'class': 'streak', x1: -40, y1: y, x2: -90, y2: y, opacity: 0 }, streakG)); });
-    var bike = add('g', {}, rider);
-    bike.innerHTML = RIDER;
-    var spins = rider.querySelectorAll('.spin');
-
-    function render(d, smooth, extraSpin, ts, moving) {
-      d = Math.max(0, Math.min(L, d));
-      trail.style.strokeDashoffset = L - d;
-      var s = 0;
-      while (s < pts.length - 2 && d > cum[s + 1]) s++;
-      var f = (d - cum[s]) / (cum[s + 1] - cum[s]);
-      var dx = pts[s + 1][0] - pts[s][0], dy = pts[s + 1][1] - pts[s][1];
-      S.rx = pts[s][0] + dx * f; S.ry = pts[s][1] + dy * f;
-      var face = dx >= 0 ? 1 : -1;
-      var target = (face === 1 ? Math.atan2(dy, dx) : Math.atan2(-dy, -dx)) * 180 / Math.PI * 0.5;
-      if (face !== S.face) { S.face = face; S.tilt = target; } else { S.tilt = smooth ? S.tilt + (target - S.tilt) * 0.12 : target; }
-      rider.setAttribute('transform', 'translate(' + S.rx.toFixed(1) + ',' + S.ry.toFixed(1) + ') rotate(' + S.tilt.toFixed(1) + ') scale(' + (face * Lx.scale) + ',' + Lx.scale + ')');
-      var spin = 'rotate(' + ((d * 360 / (2 * Math.PI * 10)) + (extraSpin || 0)).toFixed(1) + ')';
-      for (var k = 0; k < spins.length; k++) spins[k].setAttribute('transform', spin);
-      for (k = 0; k < streaks.length; k++) {
-        var len = moving ? SLEN[k] * (0.65 + 0.35 * Math.sin((ts || 0) * 0.02 + k * 1.7)) : 0;
-        streaks[k].setAttribute('x2', (-40 - len).toFixed(1));
-        streaks[k].setAttribute('opacity', moving ? 0.55 : 0);
-      }
-      hubs.forEach(function (h) { h.g.setAttribute('class', d >= h.at - 24 ? 'hub on' : 'hub'); });
-      if (golf) golf.setAttribute('class', d >= D - 1 ? 'golf on' : 'golf');
-    }
-
-    if (reduce) { render(D, false, 0, 0, false); return; }
-
-    function frame(ts) {
-      if (S.t0 === null) S.t0 = ts;
-      var cyc = T_IDLE + Lx.travel + T_HOLD;
-      var t = (ts - S.t0) % cyc;
-      var ci = Math.floor((ts - S.t0) / cyc);
-      if (ci !== S.cycle) {
-        S.cycle = ci;
-        for (var k = 0; k < puffs.length; k++) { puffs[k].on = false; puffs[k].el.setAttribute('opacity', 0); }
-      }
-      var p = Math.max(0, Math.min(1, (t - T_IDLE) / Lx.travel));
-      var burnout = t < T_IDLE, riding = !burnout && t < T_IDLE + Lx.travel;
-      render(p * D, true, burnout ? t * 0.9 : 0, ts, riding);
-      if (ts >= S.next) {
-        var sc = Lx.scale, w;
-        if (burnout) {
-          w = world(-22, -1);
-          emit(ts, w.x, w.y, { life: 1200, r0: 3 * sc, grow: 16 * sc, vx: -0.012 * sc * S.face, vy: -0.01 * sc, a0: 0.75 });
-          S.next = ts + 40;
-        } else if (riding) {
-          w = world(-33, -23);
-          emit(ts, w.x, w.y, { life: 1000, r0: 2 * sc, grow: 11 * sc, vx: -0.004 * sc * S.face, vy: -0.012 * sc, a0: 0.5 });
-          S.next = ts + 65;
-        }
-      }
-      stepPuffs(ts);
-      S.raf = requestAnimationFrame(frame);
-    }
-    S.raf = requestAnimationFrame(frame);
+      hubs.forEach(function(h){h.g.setAttribute('class',d>=h.at-24?'hub on':'hub')});
+      if(golf)golf.setAttribute('class',d>=D-1?'golf on':'golf');
+    };
+    kick();
   }
 
-  var timer;
-  window.addEventListener('resize', function () {
-    clearTimeout(timer);
-    timer = setTimeout(function () {
-      if ((window.innerWidth < 640) !== S.mode) build();
-    }, 200);
-  });
+  var last=0,raf=0,nextPuff=0,t0=null;
+  function emit(ts,x,y,o){
+    var q=null,old=S.puffs[0],k;
+    for(k=0;k<S.puffs.length;k++){if(!S.puffs[k].on){q=S.puffs[k];break}if(S.puffs[k].born<old.born)old=S.puffs[k]}
+    q=q||old;q.on=true;q.born=ts;q.x=x;q.y=y;q.life=o.life;q.r0=o.r0;q.grow=o.grow;q.vx=o.vx;q.vy=o.vy;q.a0=o.a0;
+  }
+  function stepPuffs(ts){
+    var live=false;
+    for(var k=0;k<S.puffs.length;k++){
+      var q=S.puffs[k];if(!q.on)continue;
+      var u=(ts-q.born)/q.life;
+      if(u>=1){q.on=false;q.el.setAttribute('opacity',0);continue}
+      live=true;
+      q.el.setAttribute('cx',(q.x+q.vx*(ts-q.born)).toFixed(1));
+      q.el.setAttribute('cy',(q.y+q.vy*(ts-q.born)).toFixed(1));
+      q.el.setAttribute('r',(q.r0+q.grow*u).toFixed(1));
+      q.el.setAttribute('opacity',(q.a0*(1-u)*(1-u)).toFixed(3));
+    }
+    return live;
+  }
+  function world(lx,ly){
+    var a=S.tilt*Math.PI/180,sx=S.face*S.sc*lx,sy=S.sc*ly;
+    return{x:S.rx+sx*Math.cos(a)-sy*Math.sin(a),y:S.ry+sx*Math.sin(a)+sy*Math.cos(a)};
+  }
+  function frame(ts){
+    raf=0;if(!api)return;
+    if(t0===null)t0=ts;
+    var r=journey.getBoundingClientRect(),inView=r.bottom>0&&r.top<innerHeight;
+    var p=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)));
+    var burnout=p<0.004&&inView,moving=Math.abs(p-last)>0.0004&&p>0&&p<1;
+    api(p,ts,moving,burnout?(ts-t0)*0.9:0);
+    last=p;
+    if(ts>=nextPuff){
+      var w,sc=S.sc;
+      if(burnout){w=world(-22,-1);emit(ts,w.x,w.y,{life:1200,r0:3*sc,grow:16*sc,vx:-0.012*sc*S.face,vy:-0.01*sc,a0:.75});nextPuff=ts+40}
+      else if(moving){w=world(-33,-23);emit(ts,w.x,w.y,{life:1000,r0:2*sc,grow:11*sc,vx:-0.004*sc*S.face,vy:-0.012*sc,a0:.5});nextPuff=ts+65}
+    }
+    var live=stepPuffs(ts);
+    if(inView&&(burnout||moving||live)){raf=requestAnimationFrame(frame)}
+    else{setTimeout(function(){if(!raf)raf=requestAnimationFrame(frame)},140)}
+  }
+  function kick(){
+    if(reduce){if(api)api(1,0,false,0);return}
+    if(!raf)raf=requestAnimationFrame(frame);
+  }
+  addEventListener('scroll',kick,{passive:true});
+  var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if((innerWidth<640)!==S.mode)build();else kick()},200)});
   build();
 })();
 </script>
