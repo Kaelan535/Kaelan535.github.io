@@ -4,7 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kaelan Moodley | Electrical and Electronics Engineering Student</title>
-<meta name="description" content="Portfolio of Kaelan Moodley, a first-year Electrical and Electronics Engineering student at Victoria University of Wellington. Robotics, sensors, electronics and testing projects.">
+<meta name="description" content="Portfolio of Kaelan Moodley, an Electrical and Electronics Engineering student at Victoria University of Wellington. Robotics, electronics, programming and automation projects.">
+<meta name="author" content="Kaelan Moodley">
+<meta property="og:locale" content="en_NZ">
+<meta property="og:site_name" content="Kaelan Moodley">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%2307080D%27/%3E%3Cpath d=%27M18 14v36M18 33l22-19M24 28l20 22%27 stroke=%27%23FF9A4D%27 stroke-width=%277%27 stroke-linecap=%27round%27 fill=%27none%27/%3E%3C/svg%3E">
+<meta name="theme-color" content="#07080D">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kaelan Moodley | Engineering Portfolio">
+<meta property="og:description" content="Electrical and Electronics Engineering student building practical projects in robotics, electronics and automation.">
+<meta name="twitter:card" content="summary">
+<meta name="color-scheme" content="dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
@@ -84,37 +94,116 @@ footer{padding:80px 0 56px}footer p{margin:0 0 8px}.small{color:var(--muted);fon
 .net .bgold{stroke:#C8A24A}.net .bsil{stroke:#0B0F10}.net .shoe{stroke:#0B0F10}
 .net .rlimb{stroke:#7E948A}.net .ri{fill:#7E948A}.net .rstripe{stroke:#5FD3A8}
 .net .puff{fill:#A5B0AB}
+
+/* Portfolio refinement layer */
+:root{--wrap:1080px;--panel2:#131725;--muted2:#bac2d6;--glow:rgba(31,107,255,.16)}
+html{scroll-padding-top:88px}
+body{font-size:1rem;line-height:1.72;letter-spacing:.005em}
+.wrap{max-width:var(--wrap);padding-inline:clamp(20px,4vw,48px)}
+header.site{padding:13px max(24px,calc((100vw - var(--wrap))/2 + 24px));gap:14px}
+nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px 17px}
+nav a{margin:0;font-size:.9rem;padding:5px 0}
+.mark{white-space:nowrap}
+.skip-link{position:fixed;top:8px;left:8px;z-index:100;padding:10px 14px;background:var(--b);color:#111;border-radius:6px;transform:translateY(-150%);font-weight:700}
+.skip-link:focus{transform:translateY(0)}
+.hero{min-height:min(820px,88vh);min-height:min(820px,88svh);padding-block:76px 64px;max-width:900px}
+.hero .tag{display:flex;align-items:center;gap:10px;font-size:.92rem;letter-spacing:.04em}
+.status-dot{width:8px;height:8px;display:inline-block;border-radius:50%;background:#65d6a0;box-shadow:0 0 12px #65d6a0}
+.tag-divider{color:var(--muted);opacity:.65}
+.big{font-size:clamp(4rem,14vw,10.5rem);letter-spacing:-.065em;margin-bottom:20px}
+.lede{max-width:660px;font-size:clamp(1.2rem,2.4vw,1.55rem);line-height:1.45;color:#d8def0}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{padding:12px 20px;border-radius:7px;font-size:.95rem}
+.btn.alt{margin:0;color:var(--ink);border-color:var(--line)}
+.btn.alt:hover{border-color:var(--b);color:var(--b)}
+.hero-facts{display:flex;flex-wrap:wrap;gap:8px 22px;padding:0;margin:38px 0 0;list-style:none;color:var(--muted);font-size:.86rem}
+.hero-facts li:before{content:'↗';color:var(--b);margin-right:8px}
+.motto{margin-top:22px;font-size:.9rem}
+section{padding:88px 0 12px;scroll-margin-top:84px}
+h2{font-size:clamp(2.2rem,5vw,3.5rem);margin-bottom:24px}
+h2 small{font-size:.78rem;text-transform:uppercase;letter-spacing:.14em;font-weight:700}
+.section-intro{max-width:690px;color:var(--muted2);margin:-10px 0 26px}
+.entry{padding:clamp(20px,3vw,30px);border-radius:13px;background:linear-gradient(145deg,var(--panel2),var(--panel));box-shadow:0 12px 32px rgba(0,0,0,.12)}
+.entry:hover{transform:translateY(-2px)}
+.entry h3{font-size:1.35rem;line-height:1.3}
+.project-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.project-type{border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--b);font-size:.76rem;white-space:nowrap}
+.entry li{padding-left:2px}
+.meta{font-size:.88rem;color:#aab4cd}
+.skill-group{padding:20px 0;border-bottom:1px solid var(--line)}
+.skill-group:last-child{border-bottom:0}
+.skills{gap:8px}
+.skills li{border-color:#344b7c;background:rgba(31,107,255,.07);font-size:.87rem;padding:6px 12px}
+.skills li:hover{border-color:var(--a)}
+.journey{height:300vh}
+.stick{top:72px;height:calc(100vh - 72px);height:calc(100svh - 72px)}
+.stick .cap{font-size:.9rem;letter-spacing:.04em}
+.net{max-height:75vh}
+footer{padding:100px 0 50px;scroll-margin-top:80px}
+.contact-intro{max-width:620px;color:var(--muted2);margin-bottom:28px}
+.contact-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:28px 0}
+.contact-link{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:18px 20px;background:var(--panel);border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s}
+.contact-link:hover{border-color:var(--b);transform:translateY(-2px)}
+.contact-link .contact-label{grid-column:1/-1;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em}
+.contact-link strong{font-size:.95rem;overflow-wrap:anywhere}
+.contact-link>span:last-child{color:var(--b)}
+.small{padding-top:24px;border-top:1px solid var(--line)}
+.js .rv{opacity:0;transform:translateY(22px)}
+.js .rv.in{opacity:1;transform:none}
+@media(max-width:760px){header.site{align-items:flex-start;flex-direction:column;padding:12px 20px}nav{justify-content:flex-start;gap:3px 15px}nav a{font-size:.84rem}.hero{min-height:78vh;min-height:78svh;padding-top:54px}.contact-links{grid-template-columns:1fr}}
+@media(max-width:560px){.wrap{padding-inline:20px}.big{font-size:clamp(3.6rem,17vw,6rem)}.hero-facts{display:grid;gap:6px;margin-top:28px}section{padding-top:68px}.journey{height:260vh}.stick{top:118px;height:calc(100svh - 118px)}.net{max-height:68svh}.project-heading{display:block}.project-type{display:inline-block;margin:0 0 10px}.entry{padding:20px}.btn.alt{margin:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.js .rv{opacity:1;transform:none}}
+
+
+/* Case studies */
+.status{border-radius:999px;padding:3px 10px;font-size:.76rem;white-space:nowrap;font-weight:500}
+.status.done{color:#7EE2B0;border:1px solid #2c6b50}.status.wip{color:var(--b);border:1px solid #7a4a25}
+.tags{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:14px 0 0;list-style:none}
+.tags li{margin:0;padding:3px 10px;border-radius:999px;background:rgba(31,107,255,.12);font-size:.8rem;color:var(--muted2)}
+.case{margin-top:18px;border-top:1px solid var(--line);padding-top:6px}
+.case summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:12px 0;font-weight:500;color:var(--b);min-height:44px}
+.case summary::-webkit-details-marker{display:none}
+.case summary::after{content:"+";margin-left:auto;font-size:1.4rem;line-height:1;transition:transform .25s}
+.case[open] summary::after{transform:rotate(45deg)}
+.case summary:focus-visible{outline:3px solid var(--b);outline-offset:3px;border-radius:6px}
+.case dl{display:grid;grid-template-columns:150px 1fr;gap:14px 24px;margin:6px 0 4px}
+.case dt{color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;padding-top:4px}
+.case dd{margin:0}.case dd p{margin:0 0 8px}
+@media(max-width:640px){.case dl{grid-template-columns:1fr;gap:4px}.case dt{padding-top:12px}}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kaelan Moodley", "jobTitle": "Electrical and Electronics Engineering student", "description": "Electrical and Electronics Engineering student interested in robotics, electronics, programming and automation.", "email": "mailto:kaelanmoodley391@gmail.com", "affiliation": {"@type": "CollegeOrUniversity", "name": "Victoria University of Wellington"}, "address": {"@type": "PostalAddress", "addressLocality": "Wellington", "addressCountry": "NZ"}, "knowsAbout": ["Electrical and electronics engineering", "Robotics", "Arduino", "C/C++", "Automation"], "sameAs": ["https://github.com/Kaelan535"]}</script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div id="bar"></div><div id="glow"></div>
 <header class="site">
   <a class="mark" href="#top">Kaelan Moodley</a>
-  <nav aria-label="Main">
+  <nav aria-label="Main navigation">
     <a href="#about">About</a><a href="#projects">Projects</a><a href="#business">Business</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
   </nav>
 </header>
 
-<main id="top" class="wrap">
+<main id="top" class="wrap" aria-label="Portfolio content">
   <div class="hero">
-    <p class="tag">Electrical and Electronics Engineering Student</p>
+    <p class="tag"><span class="status-dot"></span> Electrical and Electronics Engineering Student <span class="tag-divider">/</span> Wellington, NZ</p>
     <h1 class="big" aria-label="Kaelan Moodley">KAELAN</h1>
-    <p class="lede">Building things that work and serve a purpose, from robots to automation.</p>
-    <div><a class="btn" href="#projects">See my projects &rarr;</a><a class="btn alt" href="#contact">Get in touch</a></div>
+    <p class="lede">I build practical solutions at the intersection of electronics, programming and automation — and I enjoy figuring out how to make them work better.</p>
+    <div class="hero-actions"><a class="btn" href="#projects">Explore my work <span aria-hidden="true">↗</span></a><a class="btn alt" href="#contact">Get in touch</a></div>
+    <ul class="hero-facts" aria-label="At a glance"><li>BE(Hons) Electrical &amp; Electronics</li><li>Victoria University of Wellington</li><li>Expected graduation 2030</li></ul>
     <p class="motto">Build &rarr; Learn &rarr; Explore &rarr; Freedom</p>
   </div>
 
   <section id="journey" class="journey" aria-label="Interests journey">
     <div class="stick">
-      <p class="cap">Scroll to ride</p>
+      <p class="cap">A few things that keep me curious <span aria-hidden="true">↓</span></p>
       <svg id="net" class="net" viewBox="0 0 1000 232" role="img" aria-label="A rider on a sport motorbike travels a glowing path through engineering, build, food, gym, gaming and outdoors, ending at a golf green."></svg>
     </div>
   </section>
 
   <section id="about">
-    <h2 class="rv">About</h2>
-    <p class="rv">I'm a first-year Electrical and Electronics Engineering student at Victoria University of Wellington, and I like building things that actually work and serve a purpose to society.</p>
-    <p class="rv">I'm also aiming to run my own business.</p>
+    <h2 class="rv"><small>Who I am</small>About</h2>
+    <p class="rv">I'm studying Electrical and Electronics Engineering at Victoria University of Wellington. I enjoy taking ideas from theory into practical builds — especially where electronics, programming and problem-solving come together.</p>
+    <p class="rv">I'm also interested in entrepreneurship and the ways well-designed technology can solve everyday problems for people and businesses.</p>
     <p class="rv">Away from the screen, you'll find me at the gym, out on the golf course or getting outdoors. I'm a car and motorbike person, and I'll happily lose a weekend to a good TV series or movie.</p>
     <p class="rv">Galatians 5:22-26</p>
     <h3 class="rv" style="font:800 1.4rem var(--display);margin:28px 0 12px">Education</h3>
@@ -126,59 +215,71 @@ footer{padding:80px 0 56px}footer p{margin:0 0 8px}.small{color:var(--muted);fon
   </section>
 
   <section id="projects">
-    <h2 class="rv">Projects</h2>
+    <h2 class="rv"><small>Selected work</small>Projects</h2>
+    <p class="section-intro rv">University engineering projects and hands-on learning. I focus on understanding how a system works, testing it properly and improving it when it does not behave as expected. Open a case study for the detail.</p>
+
     <article class="entry rv">
-      <h3>MECA130 Maze-Navigation Robot</h3>
-      <p class="meta">Group project &middot; August 2026 &middot; Completed &middot; C/C++, VEX robot</p>
-      <ul>
-        <li>Modify, debug and test C/C++ code for a VEX robot using bump, optical and distance sensors, motors and an LED touch sensor.</li>
-        <li>Work on cell-centering, colour detection, navigation logic and collision avoidance, investigating sensing problems through iterative testing.</li>
-        <li>Contribute to mission functionality: hazard avoidance, survivor and cache collection, reaching the goal and returning to the start.</li>
-        <li>Used a breadth-first search approach to find the shortest return route.</li>
-        <li>Record changes in a shared Git repository.</li>
-        <li>Achieved a grade of 100% for the project.</li>
-      </ul>
-      <!-- TODO: add a photo or short video of the robot -->
+      <div class="project-heading"><h3>MECA130 Maze-Navigation Robot</h3><span class="status done">Completed &middot; 100%</span></div>
+      <p class="meta">University group project &middot; August 2026 &middot; C/C++ &middot; VEX IQ robotics</p>
+      <p>A robot that explores a maze, avoids hazards, collects survivors and caches, reaches the goal and returns to the start by the shortest route.</p>
+      <ul class="tags" aria-label="Technologies"><li>C/C++</li><li>VEX IQ</li><li>Sensors &amp; motors</li><li>State machine</li><li>BFS</li><li>Git</li></ul>
+      <details class="case"><summary>Read the case study</summary>
+        <dl>
+          <dt>Objective</dt><dd>Program a VEX IQ robot in C/C++ to complete a mission in a maze: avoid hazards, collect survivors and caches, reach the goal and return to the start.</dd>
+          <dt>Approach</dt><dd>The robot is structured as a state machine. It maps the maze as it explores and uses a breadth-first search to find the shortest route back. It senses its surroundings with bump, optical and distance sensors and an LED touch sensor.</dd>
+          <dt>My contribution</dt><dd>Modified, debugged and tested the code; worked on cell-centering, colour detection, navigation logic and collision avoidance; and contributed to the mission sequence. Changes were tracked in a shared Git repository.</dd>
+          <dt>Challenges</dt><dd>Sensor readings are noisy, so I worked on threshold handling and averaging readings. Bumper input needed debouncing, and the robot needed to re-centre itself reliably. These issues were investigated through iterative testing.</dd>
+          <dt>Result</dt><dd>Completed the project with a grade of 100%.</dd>
+        </dl>
+      </details>
     </article>
+
     <article class="entry rv">
-      <h3>Ruby Theft Detection System: Engineering Design Project</h3>
-      <p class="meta">Group project with two other students &middot; May to Jun 2026</p>
-      <ul>
-        <li>Developed a real-time system using a camera to continuously monitor a digitally marked region and detect when a ruby was moved.</li>
-        <li>Implemented movement detection designed to remain reliable under varying lighting conditions.</li>
-        <li>Automated incident reporting by displaying a red alert screen, printing a notification, and logging the timestamp of each detected movement.</li>
-        <li>Achieved a grade of 100% for the project.</li>
-        <li>Collaborated through a shared Git repository and wrote an individual project report.</li>
-      </ul>
-      <!-- TODO: add a screenshot or demo clip -->
+      <div class="project-heading"><h3>Ruby Theft Detection System</h3><span class="status done">Completed &middot; 100%</span></div>
+      <p class="meta">Engineering design project &middot; Team of three &middot; May to June 2026</p>
+      <p>A real-time camera system that watches a digitally defined region and raises an alert when a ruby is moved.</p>
+      <ul class="tags" aria-label="Technologies"><li>Camera-based detection</li><li>Movement detection</li><li>Alerting &amp; logging</li><li>Git</li></ul>
+      <details class="case"><summary>Read the case study</summary>
+        <dl>
+          <dt>Objective</dt><dd>Detect, in real time, when a ruby inside a monitored region has been moved.</dd>
+          <dt>Approach</dt><dd>A camera continuously monitors a digitally marked region. Movement detection was designed to stay reliable under changing lighting conditions. On detection, the system shows a red alert screen, prints a notification and logs a timestamp.</dd>
+          <dt>My contribution</dt><dd>Helped develop the detection system, and developed the alert display, notification and timestamp logging. I collaborated through a shared Git repository and wrote an individual project report.</dd>
+          <dt>Challenges</dt><dd>Keeping detection reliable as lighting changed.</dd>
+          <dt>Result</dt><dd>Completed the project with a grade of 100%.</dd>
+        </dl>
+      </details>
     </article>
+
     <article class="entry rv">
-      <h3>Arduino Electronics Projects</h3>
+      <div class="project-heading"><h3>Arduino Electronics Projects</h3><span class="status wip">In progress</span></div>
       <p class="meta">Personal learning &middot; Ongoing &middot; Freenove Ultimate Starter Kit</p>
-      <ul>
-        <li>Completed introductory projects to build practical electronics knowledge.</li>
-        <li>Automated hardware test bench (in progress): read sensor and analogue inputs, apply thresholds, report PASS/FAIL and log results over Serial, including disconnected-sensor and out-of-range cases.</li>
-        <li>Sensor monitoring and fault alarm (in progress): detect abnormal readings, trigger visual and audible alerts, and add alarm reset and recovery.</li>
-      </ul>
-      <!-- TODO: add a photo of the RGB LED circuit -->
+      <p>Hands-on electronics projects, moving from introductory circuits towards small testing and monitoring systems.</p>
+      <ul class="tags" aria-label="Technologies"><li>Arduino</li><li>Freenove kit</li><li>Sensors</li><li>Serial logging</li></ul>
+      <details class="case"><summary>Read the details</summary>
+        <dl>
+          <dt>Completed</dt><dd>Introductory projects from the Freenove kit, building practical electronics knowledge.</dd>
+          <dt>In progress</dt><dd><p><strong>Automated hardware test bench:</strong> reads sensor and analogue inputs, applies thresholds, reports PASS/FAIL and logs results over Serial, including disconnected-sensor and out-of-range cases.</p><p><strong>Sensor monitoring and fault alarm:</strong> detects abnormal readings, triggers visual and audible alerts, and adds alarm reset and recovery.</p></dd>
+        </dl>
+      </details>
     </article>
   </section>
 
   <section id="business">
-    <h2 class="rv">Business</h2>
+    <h2 class="rv"><small>Early stage</small>Business</h2>
     <p class="rv">Alongside my studies, I'm building towards running my own business. I'm starting by working with local Wellington businesses: I reach out to ask what costs them the most time, money or stress, then build something to help, such as a simple website or an automation.</p>
-    <p class="rv">My long-term goal is to combine engineering, AI and automation into a business of my own.</p>
+    <p class="rv">This is an early-stage initiative, not an established company. My long-term goal is to combine engineering, AI and automation into a business of my own.</p>
   </section>
 
   <section id="skills">
-    <h2 class="rv">Technical skills</h2>
+    <h2 class="rv"><small>What I work with</small>Technical skills</h2>
+    <p class="section-intro rv">My skills are developing alongside my degree and personal projects. I distinguish introductory experience from tools I have used more independently.</p>
     <div class="skill-group rv"><h3>Programming</h3><ul class="skills"><li>C/C++ (modifying and debugging existing code)</li><li>Basic independent programming</li></ul></div>
     <div class="skill-group rv"><h3>Electronics and hardware</h3><ul class="skills"><li>Breadboard circuit assembly</li><li>Basic wiring</li><li>Following wiring diagrams</li><li>Basic multimeter use</li><li>Oscilloscopes and function generators (introductory lab experience)</li><li>Arduino</li></ul></div>
     <div class="skill-group rv"><h3>Software and tools</h3><ul class="skills"><li>Git (shared repositories)</li><li>Logisim (introductory digital logic)</li><li>RDWorks V8 (laser cutting and engraving)</li></ul></div>
   </section>
 
   <section id="experience">
-    <h2 class="rv">Work experience</h2>
+    <h2 class="rv"><small>Beyond the classroom</small>Work experience</h2>
     <article class="entry rv"><h3>Woolworths</h3><p class="meta">Permanent Part-Time Team Member &middot; March 2025 to present</p>
       <ul><li>Work across replenishment, receiving, stockroom operations, deli, merchandising, online fulfilment and checkouts.</li><li>Follow established procedures while handling stock, fulfilling online orders and serving customers.</li><li>Adapt to different responsibilities and operational requirements across the store.</li><li>Have supervisory experience and alcohol-sale authorisation.</li></ul></article>
     <article class="entry rv"><h3>Sky Stadium</h3><p class="meta">Casual Hospitality Team Member &middot; August 2024 to present</p>
@@ -188,7 +289,7 @@ footer{padding:80px 0 56px}footer p{margin:0 0 8px}.small{color:var(--muted);fon
   </section>
 
   <section id="training">
-    <h2 class="rv">Training and licences</h2>
+    <h2 class="rv"><small>Additional credentials</small>Training and licences</h2>
     <ul class="list rv">
       <li>Full New Zealand car driver's licence</li><li>New Zealand learner motorcycle licence</li><li>Alcohol-sale authorisation through Woolworths employment</li><li>Workplace safety and food safety training</li><li>Previously completed first aid training (certification has expired)</li>
     </ul>
@@ -197,16 +298,17 @@ footer{padding:80px 0 56px}footer p{margin:0 0 8px}.small{color:var(--muted);fon
 </main>
 
 <footer id="contact" class="wrap">
-  <h2 class="rv">Contact</h2>
-  <p>Email: <a href="mailto:kaelanmoodley391@gmail.com">kaelanmoodley391@gmail.com</a></p>
-  <p>GitHub: <a href="https://github.com/Kaelan535">Kaelan535</a></p>
+  <h2 class="rv"><small>Have a project or opportunity in mind?</small>Contact</h2>
+  <p class="contact-intro">I’m open to engineering opportunities, practical projects and conversations with people building useful things.</p>
+  <div class="contact-links"><a class="contact-link" href="mailto:kaelanmoodley391@gmail.com"><span class="contact-label">Email</span><strong>kaelanmoodley391@gmail.com</strong><span aria-hidden="true">↗</span></a><a class="contact-link" href="https://github.com/Kaelan535" target="_blank" rel="noopener noreferrer"><span class="contact-label">GitHub</span><strong>github.com/Kaelan535</strong><span aria-hidden="true">↗</span></a></div>
   <p>Based in Wellington, New Zealand.</p>
-  <!-- TODO: add your LinkedIn link here if you make a profile -->
-  <p class="small">&copy; 2026 Kaelan Moodley</p>
+  <p class="small">&copy; <span id="year">2026</span> Kaelan Moodley · Built with curiosity and a lot of iteration.</p>
 </footer>
 
 <script>
 (function(){
+  document.documentElement.classList.add('js');
+  var year=document.getElementById('year');if(year)year.textContent=new Date().getFullYear();
   var root=document.documentElement;
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -230,7 +332,7 @@ footer{padding:80px 0 56px}footer p{margin:0 0 8px}.small{color:var(--muted);fon
     var h=document.documentElement.scrollHeight-innerHeight;
     bar.style.transform='scaleX('+(h>0?scrollY/h:0)+')';
     var cur=-1;secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<innerHeight*0.4)cur=i});
-    links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+    links.forEach(function(a,i){a.classList.toggle('on',i===cur);if(i===cur)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
     if(!reduce)letters();
   }
   addEventListener('scroll',onScroll,{passive:true});onScroll();
@@ -275,18 +377,7 @@ footer{padding:80px 0 56px}footer p{margin:0 0 8px}.small{color:var(--muted);fon
     pts:[[60,34],[330,96],[90,158],[330,220],[90,282],[330,344],[90,406],[330,468]],
     hubs:[[1,'eng'],[2,'bld'],[3,'food'],[4,'gym'],[5,'game'],[6,'out'],[7,'golf']]};
   var WHEEL='<g class="spin"><circle class="tire" r="10"/><circle class="rim" r="6.8"/><path class="spoke" d="M-6.8 0H6.8M0 -6.8V6.8M-4.8 -4.8L4.8 4.8M-4.8 4.8L4.8 -4.8"/><circle class="hubd" r="1.7"/></g>';
-  var RIDER='<g transform="translate(-22,-10)">'+WHEEL+'</g><g transform="translate(23,-10)">'+WHEEL+'</g>'+
-    '<path class="bline" d="M-22 -10L-6 -13"/><path class="bgold" d="M23 -10L22.5 -21"/><path class="bd" d="M-7 -13H11L9 -6H-5z"/>'+
-    '<path class="bw" d="M-37 -30L-21 -27L-12 -22L-30 -21z"/>'+
-    '<path class="bw" d="M-14 -22C-8 -33 6 -35 14 -31C19 -33 25 -30 29 -26C31 -23 29 -21 25 -21L8 -14L-6 -12z"/>'+
-    '<path class="bd" d="M-4 -17L14 -19L22 -24L24 -22L12 -15L-4 -14z"/><path class="bred" d="M-5 -13L24 -20"/>'+
-    '<path class="bsil" d="M-9 -16L-30 -25L-31 -21.5L-10 -12z"/><path class="bd" d="M-25 -27L-11 -24L-13 -22L-23 -23z"/>'+
-    '<path class="rlimb" stroke-width="6.5" d="M-13 -28L-2 -22L-8 -12"/><circle class="ri" cx="-9" cy="-26" r="5"/>'+
-    '<path class="shoe" d="M-12.5 -14.5C-9 -15.5 -6 -15 -4 -13C-2.5 -12 -2.5 -10.5 -4 -10L-12 -9.8z"/>'+
-    '<path class="rlimb" stroke-width="13" d="M-13 -29L4 -41"/><circle class="ri" cx="5" cy="-42" r="7.2"/>'+
-    '<path class="rlimb" stroke-width="7" d="M5 -42L18 -33"/><circle class="ri" cx="11" cy="-39" r="5.2"/>'+
-    '<path class="rstripe" d="M13.2 -31.6L17.6 -38"/><circle class="ri" cx="18.5" cy="-33" r="2.6"/>'+
-    '<circle class="rh" cx="13" cy="-49" r="5.9"/><path class="bd" d="M14 -51.5H18.8C19 -49.5 18.5 -47.8 17 -47.2H14z"/>';
+  var RIDER='<g transform="translate(0 -10) scale(.0675) translate(-555 -483.5)"><path d="M1036 464L1027 431L1010 400L985 374L964 360L965 357L979 358L977 354L954 341L927 332L901 328L870 328L897 305L901 297L945 296L946 291L955 291L954 275L937 238L913 204L916 201L924 205L917 189L892 153L892 147L905 134L904 126L901 122L895 121L885 105L873 95L862 94L841 102L806 66L801 82L801 94L805 100L827 113L835 122L837 137L814 168L813 173L817 181L801 205L796 203L797 186L809 164L808 151L799 139L786 136L781 129L769 131L757 121L757 101L752 93L732 96L726 100L733 125L740 125L741 128L737 133L719 136L712 158L697 171L676 160L642 150L635 139L600 133L569 136L549 146L519 152L492 164L473 179L461 193L451 212L447 227L428 235L414 237L374 235L341 226L311 212L291 211L287 207L292 203L291 195L280 170L269 155L257 148L216 139L142 133L140 136L144 139L144 145L168 165L208 224L175 234L62 257L59 261L65 266L86 267L82 276L72 278L72 288L76 293L69 297L64 306L67 318L59 336L61 344L69 337L77 320L93 305L95 290L99 282L106 278L111 264L193 252L224 253L268 264L360 323L364 331L360 336L315 346L301 336L284 316L281 316L278 324L270 324L269 332L261 323L257 323L254 331L215 329L181 336L174 332L155 331L148 350L115 377L95 405L82 437L77 468L79 506L89 537L106 566L132 593L170 615L200 623L256 622L281 615L313 597L330 583L350 558L363 533L371 508L420 522L414 530L396 541L390 551L626 551L640 557L724 556L736 525L736 446L746 426L756 416L760 419L753 433L745 465L745 505L755 540L778 577L812 607L850 623L880 626L884 624L889 628L930 623L969 607L989 592L1013 565L1029 533L1036 506ZM515 472L518 471L522 476L522 482L529 485L538 485L533 481L533 477L539 475L545 482L543 489L528 492L520 490L516 493L514 486L511 485ZM511 489L505 493L504 501L488 508L442 517L438 516L442 512L437 507L392 492L393 489L407 490L405 483L408 482L410 487L422 490L421 494L416 495L429 495L440 499L440 503L456 507L484 500L486 494L496 495L495 479L488 474L489 471L495 472L499 482L507 480L507 488ZM560 459L556 468L546 467L547 462Z" fill="#0B0F10" fill-rule="evenodd"/><path d="M272 585L238 597L257 593ZM769 517L783 552L802 576L829 596L846 603L841 600L845 597L854 604L848 604L882 612L919 609L925 604L927 607L955 595L937 601L943 595L962 590L978 578L968 584L964 581L967 576L941 593L910 602L890 604L856 598L849 600L849 596L830 587L826 593L824 591L828 586L818 582L819 588L814 584L815 579L818 579L793 554L776 525L780 538L777 538ZM967 584L957 591L954 590L962 582ZM301 512L313 510L311 507L309 510L305 507L306 509L304 511L303 508ZM970 501L966 515L952 536L938 550L929 555L928 553L923 561L920 560L916 564L935 555L954 539L957 529L964 522ZM472 500L459 502L453 506ZM865 499L871 503L869 506L872 502L874 504L868 508L870 512L873 507L878 510L876 514L873 511L874 517L876 515L885 518L881 516L883 511L884 514L888 513L889 518L901 516L906 521L905 514L910 514L904 509L914 508L912 503L914 506L909 506L910 510L906 505L904 507L904 515L902 508L898 512L885 513L873 506L869 497L871 496ZM888 511L892 513L890 518ZM511 497L508 496L498 506L477 510L496 508ZM825 497L823 495L819 502L815 501L816 497L805 501L824 504L820 502ZM817 498L813 503L809 502ZM270 494L243 497L248 500L242 506L247 501L248 506L233 517L223 518L232 517L239 522L243 518L249 524L236 532L245 529L258 519ZM239 489L230 495L189 502L193 504L234 496ZM449 484L468 485L463 491L469 491L466 489L469 488L472 493L470 496L462 496L471 495L473 489L468 484ZM197 477L177 480L175 484L178 486L178 492L181 489L180 501L187 507L190 507L180 501L181 495L182 499L203 496L190 495L186 488L187 481ZM392 479L395 483L403 480L396 475ZM393 479L396 476L400 478L398 482ZM284 477L274 472L267 483ZM223 471L233 484L231 487L226 481L231 487L224 492L227 489L234 489L238 483L237 479ZM204 469L183 474L182 471L177 478L182 474L190 475ZM834 464L828 476L829 485L825 493L833 497L829 496L830 486L840 480L841 475L837 472L842 471L837 471ZM874 463L882 485L885 483ZM906 462L907 465L903 468L906 468L908 463L910 467L906 471L912 468L910 472L915 472L909 475L915 484L911 498L913 500L910 501L915 502L914 498L921 498L920 494L918 498L913 494L921 490L919 487L915 489L914 486L918 483L923 484L919 476L922 470L918 475ZM914 474L921 479L917 484L914 483L917 480L914 483L911 478ZM884 459L891 477L899 482L898 477L899 482L894 476L891 477L885 460L888 459L890 462L888 458ZM815 455L813 462L809 464L810 468L805 472L807 467L803 471L808 486L804 485L801 491L804 490L807 494L804 495L809 497L808 484L813 474L811 469ZM810 469L813 473L808 479ZM105 450L102 462L103 475L99 477L101 476L104 481ZM395 446L397 448L392 454L403 459L402 462L398 462L398 468L414 466L414 470L419 470L418 467L424 465L450 464L482 493L450 464L403 466L409 451L400 451L397 449L400 445ZM776 436L769 451L764 478L768 514L765 478L767 475L769 495L773 496L770 489L773 488L772 464L776 458L770 453ZM459 452L447 451L452 435L422 441L413 453L424 443L448 435L450 438L445 452L423 455L419 453L413 456ZM299 435L299 440L345 470L305 435L312 435L319 441L320 436L331 446L321 436L314 435L313 431ZM468 427L466 430L478 433L478 437L472 440L468 439L464 432L465 441L473 443L479 436L474 427ZM401 427L395 429L403 431L401 435L397 434L399 431L395 433L398 437L403 434ZM857 436L852 435L853 429L848 428L848 425L832 439L838 442L843 440L846 446L849 438ZM445 420L448 424L446 428L466 422L476 422L482 427L485 437L476 453L486 474L494 481L491 491L484 494L489 493L494 487L494 481L482 465L486 462L489 469L494 469L508 462L512 466L515 463L513 466L510 464L511 460L501 444L486 446L483 449L500 447L500 456L504 458L502 462L496 462L493 469L491 464L490 468L489 453L484 456L486 462L482 465L477 456L477 450L485 438L481 425L470 421L452 426ZM385 420L381 422L382 430L386 430ZM430 417L428 422L430 426L434 426L431 418L435 418ZM679 412L692 419L688 414ZM642 414L652 417L646 413L653 414L655 411L642 411ZM648 403L675 414L665 414L667 419L675 419L675 414L680 416ZM907 400L907 411L912 413L908 418L908 430L923 437L920 443L923 444L922 447L925 442L924 436L916 424L921 417L925 419L923 422L930 421L948 435L942 426L941 428L925 415L908 410ZM554 397L557 403L551 402L558 406L560 400ZM520 395L515 399L517 402L514 407L517 404L524 416L521 417L520 413L515 419L518 416L527 424L525 427L519 423L513 436L513 425L506 421L506 431L512 432L515 445L523 454L531 452L544 455L561 447L556 454L545 459L555 457L560 453L566 437L549 438L548 435L564 432L540 429L536 410L541 413L544 425L551 423L548 418L544 419L543 415L547 412L554 415L565 427L555 415L540 411L539 408L549 409L562 419L550 409L538 406L543 405L532 406L533 424L524 405L518 405L517 400L522 398ZM527 450L531 444L562 445L531 447ZM524 429L528 428L533 434L528 438L529 432ZM522 406L531 420L532 427L522 419L523 417L527 420L520 409ZM854 387L841 395L846 393L874 450L873 453L873 445L849 397L850 391L856 388ZM378 385L395 382L430 391L432 389L398 381ZM242 380L246 385L242 384L244 395L292 428L302 423L303 417L300 413L274 406L273 401ZM176 380L173 380L169 388L169 398ZM907 389L907 392L910 390L928 398L937 394L921 386L920 382L926 379L929 380L923 379L908 391ZM557 375L553 377L554 383L550 381L552 385L548 387L553 385L553 392L562 398L563 395L562 397L553 390L555 376L556 389L561 393L565 390ZM530 376L524 377L521 382L521 376L516 376L515 378L519 376L521 379L509 384L512 385L514 392L532 381ZM252 379L273 393L272 391L277 389L280 393L278 396L297 409L286 401L290 400L292 395L301 402L302 388L292 392L300 387L292 390L295 387L288 386L291 378L295 378L300 384L296 377L292 377L285 384L280 383L283 391L276 384L281 378L273 380L269 371L271 374L265 378ZM267 381L273 383L268 385ZM560 372L562 377L580 378L580 374L570 377L564 369ZM945 368L945 373L940 372L973 392L990 409L1005 431L1019 480L1014 520L1018 519L1015 516L1019 516L1021 510L1029 513L1023 521L1026 521L1025 525L1028 526L1026 525L1031 520L1026 519L1032 512L1033 516L1032 512L1036 505L1035 461L1031 461L1032 448L1019 414L1004 392L973 365ZM1032 470L1032 478L1027 484ZM1024 427L1026 443L1020 458ZM975 368L984 378L987 391L985 396L982 380ZM518 367L510 367L507 371L512 374ZM270 364L277 377L288 370L285 369L278 374ZM559 366L551 360L549 364L552 362L552 366L544 368ZM408 361L419 363L413 358ZM832 354L836 367L840 367L836 369L839 371L836 377L841 376L847 387L840 366L836 364ZM148 351L126 366L116 377L130 364L147 356ZM586 350L597 360L586 353L597 363L587 357L587 360L583 357L587 363L581 359L588 365L587 367L582 363L593 383L589 382L594 391L590 389L593 393L590 393L588 401L593 406L588 404L582 416L584 418L581 418L588 425L581 421L579 424L584 427L580 424L582 422L586 429L597 438L597 435L601 438L590 428L592 427L606 439L589 421L591 420L606 436L604 431L609 435L603 429L610 429L608 422L615 424L612 419L616 422L616 419L619 420L613 412L622 413L604 398L604 391L607 388L622 387L620 383L623 385L616 379L618 377L596 358L615 371L594 353L596 358ZM586 428L590 428L597 435ZM177 347L176 352L179 355L182 352L180 368L183 364L187 368L183 368L242 408L266 465L263 472L258 475L251 474L181 429L168 418L164 410L162 417L263 481L270 470L264 462L262 450L271 456L287 435L261 416L241 407L235 398L235 392L234 395L183 362L184 351L205 367ZM555 342L496 359L496 365L509 361L498 362L500 359ZM933 343L914 343L896 355L900 352L899 356L915 343ZM383 340L394 348L390 350L398 358L403 353L404 357L401 360L408 353L405 350L401 352ZM279 341L292 347L297 344L294 343L297 342L294 339L286 338L284 335L288 343ZM979 356L951 340L950 343L948 339L933 334L944 341L939 345L942 343L954 348L957 353L964 353L960 356L943 352L923 356L937 348L946 349L937 348L890 374L901 378L915 378L955 356ZM379 331L373 337L342 348L357 343L359 346L364 341L380 334ZM155 331L159 340L169 333ZM248 332L215 329L180 336L198 333L192 338L204 334L201 338L221 340ZM257 323L255 331L258 331L267 348L270 348L270 355L264 356L264 359L269 361L270 347L259 326L265 329L261 323ZM372 320L406 346L433 362ZM280 318L279 325L288 326ZM555 312L515 334L491 352L482 349L485 350L484 354L486 350L492 356L492 362L488 362L492 365L487 370L482 371L473 366L480 371L488 370L494 363L492 351L497 356L524 343L523 339L503 349L497 349ZM809 283L802 277L788 290L729 287L721 283L725 286L724 289L721 286L722 293L715 288L719 294L710 289L718 297L703 286L715 298L694 286L703 294L701 295L687 284L697 293L684 289L688 293L686 294L677 287L685 294L683 295L673 287L682 295L680 296L669 288L672 293L665 288L665 291L660 288L663 293L655 288L660 292L657 293L651 288L655 292L653 293L647 288L644 290L650 295L648 296L639 289L642 294L636 290L635 293L625 289L642 302L657 304L652 305L659 305L659 302L668 305L662 306L670 306L670 303L673 307L686 305L696 308L694 304L698 307L713 308L708 309L724 306L735 307L737 310L733 310L755 309L755 305L757 309L766 310L759 311L772 311L769 308L773 309L771 306L775 306L796 282L801 279ZM722 290L785 294L778 303L771 306L765 302L765 305L761 302L760 305L755 301L753 303L742 298L740 300L733 295L737 299L735 300ZM362 269L419 285L374 270ZM809 275L829 284L833 281L835 287L846 292L824 284L860 298L890 293L846 274L840 268L845 270L845 267L850 269L850 266L919 291L908 289L914 292L935 289L923 288L921 291L921 287L912 284L906 286L892 278L883 279L856 266L856 260L848 267L833 270L820 268L828 271L813 274L819 278ZM831 272L863 285L857 285ZM835 270L888 293L879 292ZM759 258L707 259L673 264L672 268L671 265L665 268L662 266L661 269L657 266L661 262L656 266L657 269L639 273L682 267L683 264L690 266L690 263L697 265L693 264ZM308 253L320 266L333 292L347 308L364 318L379 317L360 312L352 305L353 300L392 315L403 323L399 325L382 320L412 329L417 336L455 357L458 354L453 349L418 333L438 337L466 352L473 344L485 340L540 306L532 301L520 302L515 299L515 294L431 310L417 308L408 315L411 315L408 323L398 318L406 306L397 302L395 305L369 300L384 293L377 289L388 291L389 295L415 304L412 300L401 294L380 289L359 294L348 275L339 266L315 256L356 265ZM467 324L461 332L444 329ZM462 316L457 322L442 320ZM111 252L61 259L93 258L90 265ZM233 237L263 260L240 257L267 263L328 303ZM211 252L179 250L189 251L176 254L174 252L177 251L169 251L175 249L166 250L162 246L169 235L192 232L208 225L196 227L199 228L194 231L191 229L124 244L159 242L162 249L172 253L170 255ZM752 201L755 209L753 201L763 215L769 215L763 203L763 208L755 200ZM269 200L283 212L278 223L283 214L321 241L410 269L432 267L448 243L455 241L448 231L448 235L414 245L353 239L323 231L284 214L287 211L285 210L289 209L284 204L282 210ZM183 184L198 212L206 218L199 210L196 199L195 202ZM243 179L242 187L245 187L251 199L264 205L242 181L246 182ZM759 175L764 177L764 186L768 184L772 192L777 194L772 184L766 185L763 180L770 180L768 175L767 178L765 175ZM856 170L884 185L911 207L895 199L896 205L897 203L901 207L900 212L897 207L901 222L916 231L940 259L937 261L944 266L950 282L946 284L949 289L944 286L936 268L933 271L931 269L935 266L935 260L920 249L919 251L917 247L916 249L909 245L917 255L915 256L942 284L945 293L951 290L951 279L943 265L946 264L940 253L924 239L929 240L943 253L913 205L898 192L883 185L878 178ZM919 258L922 256L929 260L924 262ZM782 158L775 169L781 169L785 173ZM839 159L853 166L846 158ZM778 155L771 163L769 160L773 155L769 156L771 158L765 166L756 166L758 167L752 172L749 180L750 191L753 179L758 190L753 179L756 176L751 179L755 173L753 172L770 169L772 167L767 167ZM724 152L722 157L725 157L720 160L725 165L714 172L713 177L719 170L723 170L726 164L729 166L727 168L729 161L732 160ZM612 145L621 150L618 153L621 151L637 156L639 154L644 158L648 155L651 157L648 159L653 157L651 160L662 162L663 165L664 162L687 175L672 166L688 173L676 165L691 168L659 154L635 148L639 150L636 152L630 147L630 151L622 148L628 151L624 152ZM627 152L632 150L638 154ZM721 139L716 141L716 150L720 152L717 156L722 143L717 147L716 145ZM601 140L608 143L610 141L618 146L618 143L628 146L619 140ZM153 140L184 144L244 158L267 182L275 198L292 203L283 177L286 189L282 188L253 157L206 145L165 139ZM593 144L573 136L574 140L569 137L550 144L577 146L571 144L586 143L583 140ZM837 134L813 173L824 159L824 165L829 159L833 159L839 168L837 160L828 155L834 143L837 157L839 156ZM805 146L799 139L796 142L792 137L783 135L782 130L780 134L783 136L777 137L778 141L772 140L765 146L757 144L748 152L748 147L745 147L741 152L747 153L754 147L760 149L763 146L770 149L771 146L774 147L767 147L769 143L777 142L783 137L785 139L782 141L788 141L784 138L787 137L796 142L779 144L784 148L782 153L789 147L794 152L796 150L787 143L800 141L802 147ZM867 116L863 123L867 130L861 138L857 134L848 136L854 140L854 134L870 147L876 148L877 156L861 157L868 157L868 163L864 161L866 163L863 165L855 158L862 152L854 155L848 150L848 156L872 170L867 165L877 156L877 149L880 148L882 155L887 149L885 146L888 145L888 160L906 181L902 186L895 183L903 191L891 184L922 204L915 198L913 189L904 178L907 179L889 156L893 145L871 138L871 129L867 131L873 119L880 126L881 137L880 133L884 132L883 130L898 130L899 127L903 128L904 135L903 125L891 125L896 129L882 128L881 132L877 121L882 120ZM820 98L843 116L839 116L847 125L847 130L848 121ZM729 97L726 100L732 120L733 115L736 120L735 123L732 122L747 120L747 112L751 120L744 125L739 124L739 132L743 133L737 134L737 139L734 140L741 141L739 145L750 142L743 144L744 140L754 141L751 138L756 135L759 139L757 140L762 141L758 138L762 134L767 140L764 136L770 134L762 134L760 128L758 136L751 136L749 131L741 130L743 125L752 125L752 122L756 128L756 99L752 103L754 113L750 114L744 108L748 102L745 106L738 105L729 109ZM804 67L829 90L850 115L848 110L850 107L851 110L853 100L846 101L844 105L808 67Z" fill="#2a2f36" fill-rule="evenodd"/><path d="M907 515L905 519L910 521L912 517ZM870 497L875 505L876 500L879 502L877 506L884 501ZM169 495L181 518L187 524L206 533L231 533L248 524L243 519L239 523L232 518L223 519L218 516L227 515L218 514L227 510L220 510L217 513L219 506L228 507L236 504L237 507L241 507L238 510L243 503L240 502L242 498L221 502L217 506L218 502L214 504L215 508L207 504L198 510L196 507L200 506L194 509L185 507L179 501L178 494ZM207 507L211 506L212 511L215 511L208 513ZM663 492L670 492L700 527L670 492ZM483 482L482 487L487 488L487 482ZM922 479L924 484L928 482L927 478ZM910 477L905 483L906 491L909 485L912 484L913 487L913 484L909 483ZM206 475L210 477L207 480L208 488L215 490L221 487L221 481L220 483L216 476ZM207 482L212 481L212 486L213 482L216 485L211 489ZM214 478L218 480L220 488L212 481ZM404 476L418 486L446 488L442 490L460 492L463 495L462 490L468 486L425 481L414 474L420 479L412 483ZM448 490L457 489L453 488L453 485L462 487L460 492ZM736 525L734 472L731 463L655 474L645 484L538 499L542 502L725 478L733 474L734 490L728 497L717 485L709 486L716 486L724 495L719 506L701 487L694 488L701 488L715 503L721 513L720 529L684 489L679 490L684 489L718 530L702 538L657 540L671 557L721 557L728 551L733 536L731 534L734 533ZM729 534L732 535L730 541L727 539ZM886 460L892 476L900 483ZM210 454L199 464L204 460L206 462L207 459L208 463ZM834 450L827 447L826 456L824 450L818 450L814 467L811 468L814 473L822 468L816 469L823 463L819 462L824 460L826 463L823 466L823 478L817 476L813 489L813 475L809 484L809 495L805 496L805 500L801 498L802 495L801 499L809 500L816 496L810 502L819 501L824 495ZM819 487L820 493L817 496L815 492L812 495L812 490ZM825 471L827 476L824 488L817 486L822 482L816 487L816 480L822 480ZM984 446L992 475L991 497L992 471ZM397 446L383 452L383 459L387 455L391 459L380 481L384 479L381 479L386 476L385 473L390 470L390 466L395 469L391 467L396 459L402 461L401 455L399 458L391 454ZM393 457L395 461L389 466ZM179 432L185 438L172 455L167 473L166 486L173 492L176 488L178 491L175 492L178 489L174 484L178 474L197 465L197 461L190 462L191 454L199 448L201 449L197 453L204 448ZM803 429L789 459L786 501L792 524L804 543L791 516L789 495L791 472L793 502L798 508L794 476L797 461L803 452L799 451L808 436L810 439L807 445L811 439L813 441ZM396 426L393 434L400 438L404 430L404 434L398 438L395 434L401 434L402 431L397 430L395 434L394 429L397 426L403 428ZM493 487L493 481L485 474L476 457L476 450L484 437L481 427L476 423L415 435L422 440L416 446L408 444L406 440L409 438L398 448L410 451L407 462L403 465L447 462L475 483L481 492L488 492ZM482 476L492 484L486 492L477 485ZM406 441L408 444L401 448ZM463 432L468 438L477 437L478 440L473 444L466 443ZM481 467L476 464L467 466L466 462L462 465L458 462L464 451L454 443L459 440L457 437L452 440L451 436L448 451L459 453L414 458L412 456L418 453L418 450L414 454L412 452L422 440L432 438L429 436L437 437L433 436L450 431L454 432L449 434L453 435L461 430L465 443L477 444L472 459L476 459ZM465 429L474 426L480 436L478 438L477 433ZM152 415L133 446L131 479L136 449ZM916 412L943 428L942 431L930 422L923 423L924 419L921 418L917 421L919 430L926 440L923 450L932 450L932 446L936 444L941 451L931 459L942 452L947 461L939 468L947 463L953 477L953 490L941 496L943 498L940 500L948 512L933 533L918 542L908 535L900 549L893 548L895 534L894 547L892 544L891 549L883 549L882 544L879 549L856 538L859 534L855 531L857 525L843 527L835 518L832 511L834 509L819 506L813 510L813 517L818 519L823 532L835 547L862 563L890 567L889 570L897 564L915 564L920 559L923 560L928 552L929 554L938 549L957 528L959 529L957 526L966 513L971 494L971 480L968 481L970 470L961 451L965 444L960 449L944 428L931 418ZM906 548L908 544L918 545L911 549ZM904 539L910 543L906 545ZM633 410L640 415L683 426L689 423L686 419L688 424L678 425L666 419L661 421L662 417L647 413L658 418L654 419ZM539 409L555 414L564 426L555 413ZM522 407L528 420L520 415L515 420L513 435L519 422L530 434L525 439L526 433L521 445L532 434L525 426L527 423L532 425ZM838 397L833 403L825 406L816 418L813 417L822 408L810 420L813 427L819 425L821 419L841 402L831 405L839 399ZM286 400L302 411L302 405L292 396L290 401ZM778 395L744 423L743 432L746 427L744 426ZM929 399L943 407L938 402L941 400L967 420L983 443L976 426L950 401L938 394ZM845 394L843 396L844 398L845 394L851 403L872 453L864 429ZM356 398L374 410L370 407L381 406L401 415L425 417L431 414L425 420L429 427L447 425L439 412L413 401L379 393ZM430 416L434 417L430 420L431 423L432 418L436 424L434 427L430 427L427 422ZM376 400L380 397L392 398L416 405L410 405L409 408L408 405L395 402L398 404L396 406L393 402L393 406L402 406L414 412L403 413ZM174 387L165 409L173 422L242 468L254 474L262 472L265 465L254 441L254 445L249 442L243 429L234 424L220 422L217 417L203 412L203 409L200 410ZM860 385L862 388L858 389L861 392L859 393L865 394L864 388ZM919 383L931 390L928 388L932 382L923 380ZM291 379L289 386L292 389L298 388L298 381ZM272 378L283 390L279 383L285 383L284 378L279 381ZM922 357L942 351L960 355L937 349ZM358 336L313 346L319 347ZM256 331L258 339L261 339L259 341L264 355L269 355L268 346L267 353L263 348L266 347ZM466 324L457 329L445 329L461 331ZM271 324L286 328L290 326L293 328L290 329L301 336L292 325L284 327ZM835 314L782 313L831 310L737 311L745 311L744 313L770 323L796 322ZM353 301L353 305L360 311L380 317L375 318L402 323L392 316ZM602 292L584 282L529 289L544 297L560 293L578 295ZM579 277L422 304L435 304ZM802 278L830 292L860 299L811 276L819 277L815 275ZM817 282L825 284L818 286ZM919 267L912 256L908 258L895 251L872 246L863 240L859 241L855 237L814 222L823 220L755 229L808 243L806 245L809 243L809 246L812 244L818 249L820 247L834 253L854 254L851 262L839 263L791 249L797 250L801 255L764 251L763 248L758 251L741 244L729 246L721 241L716 245L715 241L712 243L710 240L709 244L704 242L685 245L695 247L677 248L671 245L662 254L631 268L587 275L645 265L672 249L685 247L762 253L826 269L851 265L857 258L851 251L858 248L903 265L905 263L908 265L906 266L914 267L912 268L916 267L915 269ZM784 228L788 227L812 237L818 235L819 238L830 242L840 242L841 247L834 249L816 241L809 241L785 233ZM285 212L323 230L368 241L414 244L448 234L447 228L454 233L442 227L447 231L440 229L429 236L423 235L426 236L421 239L382 239L331 227L303 216L311 215L307 214L307 211ZM499 207L526 207L527 210L530 207L531 212L524 212L554 212L550 214L568 210L605 214L611 212L533 204L531 208L530 203L521 202L515 207L511 204L515 202L501 203L507 207ZM915 192L923 203L921 205L924 205L918 192ZM243 181L265 205L251 200L254 204L278 216L282 214ZM704 183L698 187L697 177L687 182L681 178L686 182L685 189L659 182L653 189L658 189L665 200L690 194L696 197L693 193L696 191L689 192L686 186L693 188L695 185L696 189ZM897 174L893 184L908 193L897 185L905 182L901 175ZM865 174L894 196L894 201L896 198L910 207ZM652 178L644 169L650 177L647 184L631 205L619 213L488 257L493 260L623 219L643 197ZM191 168L201 174L248 230L257 233L247 229L246 223L272 232L233 186ZM561 161L568 163L569 160L571 164L577 162L576 159L572 159L576 160L574 163L569 159ZM726 160L723 163L718 158L713 161L716 163L706 167L709 166L708 169L700 172L708 173L705 178L700 177L706 179L723 166ZM890 154L909 178L914 190L914 185L910 183L911 179L904 174L907 174L901 164L894 159L895 156L893 158ZM781 151L774 148L774 156L770 160L774 162L768 168ZM144 142L144 145L153 151L156 150L185 165ZM566 141L579 145L612 147L639 155L631 151L631 148L641 153L618 144L617 146L607 139L591 138L589 141L588 138L571 136L582 143L578 144L568 139L576 143ZM143 135L149 139L174 139L248 154L260 162L281 186L286 188L278 167L272 164L275 164L274 162L271 166L262 158L239 149L199 141L188 142ZM764 140L762 137L758 139L754 136L754 132L749 133L754 136L751 141L745 142L742 139L743 143L759 138ZM781 129L774 135L774 132L765 136L766 139L776 137L777 134L782 136L778 132ZM900 128L898 131L883 131L885 132L881 135L895 140L898 138L895 139L892 134L897 131L899 136ZM756 122L756 127L761 130L759 128L764 126ZM756 127L759 123L764 126ZM878 121L881 131L882 127L895 129L893 125L902 126L898 121ZM884 125L892 127L887 128ZM752 96L748 101L748 107L745 108L750 113L753 113ZM750 102L752 113L748 108ZM851 99L854 100L851 106L855 100L864 103L869 100L869 107L883 111L889 116L886 117L892 118L884 104L874 96L862 94L859 98L856 97L856 100ZM751 94L730 98L747 98ZM804 69L803 74L805 71L806 75L801 85L801 94L806 98L808 94L818 96L819 99L816 99L832 111L832 115L808 99L834 117L839 137L838 126L843 130L841 131L848 155L851 157L848 155L848 149L854 154L860 152L858 156L863 152L869 153L864 155L876 156L877 150L865 150L874 148L870 148L861 139L857 141L854 135L854 141L848 138L846 125L835 114L848 120L849 113ZM823 101L841 113L835 112ZM806 77L807 83L811 85L808 87L811 95L805 90Z" fill="#98a0a8" fill-rule="evenodd"/><path d="M905 539L907 548L917 545L908 545ZM733 475L731 478L679 484L682 486L663 486L543 502L619 512L638 522L658 540L660 537L702 537L717 530L688 496L690 494L721 529L718 510L701 489L693 488L701 486L719 505L721 498L725 498L716 487L708 486L717 484L729 497L728 493L733 490ZM673 515L680 522L680 526ZM687 511L700 528L686 513ZM630 508L643 520L640 521ZM640 499L648 504L646 506ZM646 494L655 493L657 496ZM228 485L219 474L210 475L220 478L222 487L218 492L209 494L204 487L205 492L200 493L195 492L192 486L202 479L203 484L208 476L189 482L191 494L200 495L221 492ZM822 469L814 474L813 488L817 475L820 478L816 486L821 485L817 491L816 488L812 494L817 492L817 495L819 488L823 488L826 476ZM400 469L410 481L419 479L407 468ZM422 439L410 437L401 447L404 447L407 441L416 445ZM463 428L460 433L452 436L452 439L457 436L460 440L455 443L465 451L459 462L462 464L466 461L467 465L476 463L480 467L475 459L475 462L471 459L478 442L474 445L465 444L461 439ZM855 421L871 453L858 421L867 445ZM371 407L387 417L388 428L396 441L409 432L432 428L424 423L431 415L425 418L401 416L381 407ZM396 425L401 425L405 430L400 439L392 434ZM377 400L403 412L413 412L402 407L393 407L392 402L396 405L395 401L403 402L409 407L410 404L415 405L392 399ZM845 395L854 419L850 409L853 410L857 419ZM853 391L851 393L878 450L864 421L864 415L854 399L855 396L857 400L854 393L852 394ZM181 369L173 391L177 389L190 402L212 416L217 416L220 421L234 423L243 428L245 435L256 448L240 408L231 401L234 404L228 405L208 396L186 378L182 372L184 370L188 373ZM276 356L271 362L276 370L282 367ZM183 353L183 360L232 392L233 389L229 385L230 388L185 358ZM262 329L272 350L278 353ZM527 496L537 502L541 497L645 483L655 473L661 473L657 471L668 472L662 471L731 462L734 465L736 496L736 441L742 433L742 425L765 404L745 426L773 398L802 375L796 362L787 361L797 360L806 372L818 362L816 358L821 354L825 340L825 352L820 361L833 351L837 354L838 347L861 330L868 328L890 309L867 321L847 324L839 322L866 315L900 300L877 299L845 310L783 313L836 313L833 316L826 315L788 324L762 322L743 313L745 312L673 308L714 317L779 325L697 332L692 329L609 323L579 313L573 307L560 305L630 303L614 299L599 291L600 295L560 294L542 297L533 290L583 282L589 286L581 281L529 290L619 344L634 362L648 389L654 395L672 401L671 403L675 402L680 407L677 405L682 405L681 400L687 390L680 389L696 386L704 380L709 370L711 355L718 355L711 385L728 384L730 370L734 364L782 363L745 390L730 405L721 409L705 427L698 418L700 423L697 429L687 433L691 435L690 441L687 438L685 442L679 442L679 439L673 438L670 434L677 431L672 432L658 427L655 434L657 437L646 445L649 446L640 452L633 463L641 443L625 470L618 476L592 483L595 485L585 484L590 485L547 490L550 492L540 491L545 492L534 492L538 493ZM709 359L706 375L698 383L689 385L688 381L691 382L690 379L694 378L691 377L692 374L679 374L693 372L693 364ZM713 383L713 375L722 349L724 353L734 346L735 349L808 347L787 361L733 362L728 381ZM807 342L802 345L737 347L739 344L763 344L772 339L786 342L787 338L793 337L796 338L795 342ZM935 262L941 277L946 281L944 272L943 275ZM245 223L247 228L281 241L273 232L276 232L273 228L273 231L267 225L273 232L271 233ZM299 214L367 236L412 239L429 235L420 238L374 236L360 231L354 232L309 212L307 213L311 216ZM258 208L263 215L266 213L277 222L270 216L279 217ZM709 167L702 167L701 171L696 171L697 175L691 175L687 183L697 175L700 181L696 185L694 183L698 186L703 181L696 173L698 171L700 174L700 171ZM846 167L855 180L894 209L893 196L855 173L850 167ZM891 165L892 179L889 179L894 184L896 173ZM245 166L249 167L247 172L251 174L246 175L255 175L247 165ZM840 161L838 164L850 185L854 199L862 205L862 197ZM210 157L212 160L217 159L234 166L239 162ZM402 293L426 304L631 267L662 253L671 244L677 247L695 246L684 245L689 242L709 243L710 239L712 242L715 240L716 244L718 240L729 245L741 243L753 249L763 247L764 250L799 254L801 257L794 250L798 249L808 252L808 255L812 253L839 262L849 262L854 257L822 251L819 247L818 250L816 246L809 247L809 244L754 229L776 225L772 223L814 221L855 236L859 240L863 239L872 245L895 250L908 257L912 255L919 269L853 249L920 269L915 257L907 248L905 236L938 259L903 225L926 245L918 245L901 231L898 232L862 208L844 216L794 223L790 222L798 220L783 221L787 219L764 216L760 221L767 222L751 225L749 233L663 216L660 212L664 208L684 199L692 199L696 204L720 212L740 224L749 224L754 221L752 218L758 216L744 213L737 216L737 212L704 207L705 205L699 203L694 195L665 201L658 190L653 188L657 181L684 188L685 182L685 185L681 186L659 181L646 167L622 153L620 155L638 163L648 178L641 179L615 171L618 169L605 161L595 160L589 167L584 165L587 160L579 164L579 160L583 159L579 159L575 166L570 165L571 159L564 165L560 162L555 165L548 161L553 160L548 159L548 162L552 163L551 166L546 164L494 170L488 184L467 191L483 172L501 160L485 169L465 188L453 209L456 210L450 215L452 218L448 221L449 228L488 256L627 208L642 190L649 178L648 173L653 181L636 208L623 220L512 255L534 251L471 272L468 270ZM650 256L643 260L639 259ZM832 255L849 257L839 258ZM722 233L735 234L733 236ZM667 224L674 225L670 227L680 239L678 242L666 227ZM494 217L496 209L548 214L556 210L602 215L534 240ZM529 210L533 203L612 212L605 215L567 210L550 213ZM514 209L519 201L532 204L528 211L526 208ZM498 207L511 207L502 206L500 203L503 200L516 202L512 204L515 206L513 209ZM145 143L199 172L233 185L260 216L238 189L234 173L230 169L202 161L206 158L188 153L181 156L165 153L155 148L162 148L155 146L160 145L155 145L154 148L149 145L153 144ZM185 157L201 157L203 160L201 162ZM142 133L145 136L199 140L198 142L235 147L254 156L260 156L269 164L276 166L271 164L273 161L264 152L251 150L249 146L219 140L201 140L197 137L178 138ZM863 111L888 116L869 108L870 103ZM802 90L833 115L818 98L816 100L807 96Z" fill="#dfe3e8" fill-rule="evenodd"/><path d="M696 428L692 431L653 426L631 464L639 452L648 446L645 445L656 437L654 434L658 426L673 431L671 434L677 438L674 442L679 438L679 441L682 439L686 443L687 437L690 440L690 435L686 433ZM678 432L684 431L686 438ZM183 372L208 395L233 404L193 376ZM844 365L853 386L850 373ZM708 359L693 365L693 373L680 374L692 373L692 377L695 378L691 379L692 382L689 381L689 384L698 382L705 375ZM781 363L734 365L728 385L711 386L718 353L716 358L711 356L710 370L701 384L681 389L688 390L685 392L682 406L667 400L692 412L697 417L697 426L698 417L705 426L721 408L730 404L745 389ZM184 353L185 357L208 374L206 375L231 388ZM714 383L727 381L733 361L787 360L807 347L735 350L734 347L724 354L722 350ZM806 342L795 343L795 338L784 338L787 339L786 343L772 340L763 345L738 347ZM561 305L573 306L579 312L609 322L692 328L697 331L778 325L741 322L679 309L632 304ZM900 302L866 316L835 324L876 317ZM540 249L496 260L468 272ZM667 225L678 241L669 227L673 225ZM661 212L674 218L750 233L751 224L766 222L760 222L762 219L759 218L763 216L752 219L755 221L749 225L740 225L720 213L703 207L707 206L696 205L696 200L675 203ZM783 220L799 220L791 222L833 217L852 213L862 207L902 235L930 249L900 223L896 217L894 204L894 210L855 181L847 167L863 177L842 163L863 197L862 206L854 200L853 204L841 213ZM625 155L646 166L657 179L684 185L682 180L663 166ZM200 154L213 160L212 163L204 162L234 171L239 189L277 235L257 208L272 214L256 207L240 187L240 177L250 174L246 172L248 167L241 163L234 167L209 157L211 156ZM468 191L488 183L494 169L553 165L546 165L545 161L557 157L577 158L579 163L579 158L605 160L619 169L616 171L641 178L647 177L637 165L610 152L549 146L504 160L483 173ZM149 144L165 152L201 161L182 156L184 152L180 149L155 147ZM582 136L624 137L617 138L609 134Z" fill="#F7F8F6" fill-rule="evenodd"/><path d="M877 389L874 398L881 414L877 399L884 412L880 404L882 402L886 407L888 403L893 412L887 425L883 418L887 427L888 424L893 431L888 430L894 433L892 432L898 426L884 391ZM835 352L833 354L837 364L844 373L845 385L841 377L835 377L838 371L832 370L835 365L831 355L826 361L829 369L832 365L836 375L830 373L840 392L851 387ZM753 202L758 214L761 214ZM758 176L758 180L756 177L753 180L751 189L757 194L756 201L763 207L763 202L769 216L774 216L765 187L771 191L761 176ZM759 179L766 192L765 196ZM748 171L740 174L746 186Z" fill="#B08A2E" fill-rule="evenodd"/><path d="M943 291L930 272L920 265L935 284L935 291L867 297L840 309L879 297L941 294ZM785 230L832 246L840 245ZM183 181L194 198L191 184ZM165 158L180 177L187 179L177 165ZM182 150L206 157L206 161L212 162L206 156Z" fill="#E0262A" fill-rule="evenodd"/><g transform="translate(220 482)"><circle r="100" fill="none" stroke="#E0262A" stroke-width="20"/><g class="spin"><circle r="100" fill="none"/><g stroke="#E0262A" stroke-width="8" stroke-linecap="round" fill="none"><path transform="rotate(0)" d="M0 0V-48M0 -48L-17 -92M0 -48L17 -92"/><path transform="rotate(72)" d="M0 0V-48M0 -48L-17 -92M0 -48L17 -92"/><path transform="rotate(144)" d="M0 0V-48M0 -48L-17 -92M0 -48L17 -92"/><path transform="rotate(216)" d="M0 0V-48M0 -48L-17 -92M0 -48L17 -92"/><path transform="rotate(288)" d="M0 0V-48M0 -48L-17 -92M0 -48L17 -92"/></g><circle r="13" fill="#E0262A"/></g></g><g transform="translate(890 485)"><circle r="104" fill="none" stroke="#E0262A" stroke-width="20"/><g class="spin"><circle r="104" fill="none"/><g stroke="#E0262A" stroke-width="8" stroke-linecap="round" fill="none"><path transform="rotate(0)" d="M0 0V-48M0 -48L-17 -92M0 -48L17 -92"/><path transform="rotate(72)" d="M0 0V-48M0 -48L-17 -92M0 -48L17 -92"/><path transform="rotate(144)" d="M0 0V-48M0 -48L-17 -92M0 -48L17 -92"/><path transform="rotate(216)" d="M0 0V-48M0 -48L-17 -92M0 -48L17 -92"/><path transform="rotate(288)" d="M0 0V-48M0 -48L-17 -92M0 -48L17 -92"/></g><circle r="13" fill="#E0262A"/></g></g></g><path d="M-11 -27L0 -23.5L-5.2 -12.2" stroke="#171a1f" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M3.5 -38.5L6 -34L10.4 -31.4" stroke="#8d949b" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="10.6" cy="-31.2" r="2.1" fill="#b5191e"/><path d="M-12.5 -27.3L-1.5 -23.2" stroke="#1c2026" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M-1.5 -23.2L-6.8 -12.6" stroke="#1c2026" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="-0.4" cy="-23.4" r="1.7" fill="#E0262A"/><path d="M-10.8 -13.6C-8.6 -14.6 -5.6 -14.2 -4 -12.8C-3 -11.8 -3 -10.2 -4.2 -9.6L-10.8 -9.3Z" fill="#0B0F10"/><path d="M-10.8 -9.6H-4.2" stroke="#F7F8F6" stroke-width=".9" stroke-linecap="round"/><path d="M-15.2 -27.2C-14 -33.5 -8 -39.5 -.5 -42.6C1.8 -43.4 4.8 -42.2 5.6 -40.2L3.6 -36.2C-1 -33.6 -4.8 -29.8 -8.2 -25.6C-11 -24.4 -14.6 -24.8 -15.2 -27.2Z" fill="#F7F8F6" stroke="#0B0F10" stroke-width=".7" stroke-linejoin="round"/><path d="M-14.4 -27.6C-12.8 -33.2 -8 -38.2 -2 -41" stroke="#E0262A" stroke-width="2.1" stroke-linecap="round" fill="none"/><path d="M-6.8 -32.6C-4.6 -35 -2.4 -36.6 -.2 -37.6" stroke="#c9d1cc" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M3 -39.4L5.4 -34.8" stroke="#F7F8F6" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M5.4 -34.8L9.8 -31.6" stroke="#F7F8F6" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M2.4 -38.6L4.6 -34.7" stroke="#E0262A" stroke-width="1.3" stroke-linecap="round"/><circle cx="3" cy="-39.8" r="2.9" fill="#1c2026"/><circle cx="10" cy="-31.3" r="2.4" fill="#E0262A" stroke="#0B0F10" stroke-width=".5"/><circle cx="6.6" cy="-46.6" r="5.9" fill="#F7F8F6" stroke="#0B0F10" stroke-width=".8"/><path d="M8.2 -49.6H12.2C12.7 -47.4 12.2 -45.4 10.6 -44.8H8.2Z" fill="#0B0F10"/><path d="M9 -48.7L11.4 -48.4" stroke="#1F6BFF" stroke-width=".9" stroke-linecap="round"/>';
   var SLEN=[70,44,86,54,66,38],S={mode:null,tilt:0,face:1},api=null;
 
   function add(n,a,par){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);(par||svg).appendChild(e);return e}
@@ -387,14 +478,13 @@ footer{padding:80px 0 56px}footer p{margin:0 0 8px}.small{color:var(--muted);fon
     if(ts>=nextPuff){
       var w,sc=S.sc;
       if(burnout){w=world(-22,-1);emit(ts,w.x,w.y,{life:1200,r0:3*sc,grow:16*sc,vx:-0.012*sc*S.face,vy:-0.01*sc,a0:.75});nextPuff=ts+40}
-      else if(moving){w=world(-33,-23);emit(ts,w.x,w.y,{life:1000,r0:2*sc,grow:11*sc,vx:-0.004*sc*S.face,vy:-0.012*sc,a0:.5});nextPuff=ts+65}
+      else if(moving){w=world(-29,-20);emit(ts,w.x,w.y,{life:1000,r0:2*sc,grow:11*sc,vx:-0.004*sc*S.face,vy:-0.012*sc,a0:.5});nextPuff=ts+65}
     }
     var live=stepPuffs(ts);
     if(inView&&(burnout||moving||live)){raf=requestAnimationFrame(frame)}
-    else{setTimeout(function(){if(!raf)raf=requestAnimationFrame(frame)},140)}
   }
   function kick(){
-    if(reduce){if(api)api(1,0,false,0);return}
+    if(reduce){if(api)api(0.5,0,false,0);return}
     if(!raf)raf=requestAnimationFrame(frame);
   }
   addEventListener('scroll',kick,{passive:true});
