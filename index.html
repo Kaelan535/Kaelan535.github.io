@@ -170,6 +170,28 @@ footer{padding:100px 0 50px;scroll-margin-top:80px}
 .case dt{color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;padding-top:4px}
 .case dd{margin:0}.case dd p{margin:0 0 8px}
 @media(max-width:640px){.case dl{grid-template-columns:1fr;gap:4px}.case dt{padding-top:12px}}
+
+/* ===== Effects: liquid reveal, clip-path journey, 3D carousel, scroll warp ===== */
+html{overflow-x:clip}
+.hero{position:relative}.hero>*:not(canvas){position:relative;z-index:1}
+#reveal{position:absolute;top:0;left:0;z-index:0;pointer-events:none;display:none}
+#reveal.on{display:block}
+.stick{padding:12px 0;--rv:1;background:radial-gradient(900px circle at 50% 0,rgba(31,107,255,.14),transparent 60%),linear-gradient(var(--panel),var(--bg));
+ clip-path:inset(calc((1 - var(--rv))*34vh) calc((1 - var(--rv))*14vw) round calc((1 - var(--rv))*28px))}
+section:not(.journey){perspective:1100px}
+.entry{rotate:1 0 0 calc(var(--v,0)*1deg);scale:calc(1 - var(--av,0)*.008);transition:opacity .7s,transform .7s,rotate .18s ease-out,scale .18s ease-out}
+#projlist.cyl{position:relative;height:500px;width:100vw;margin-left:calc(50% - 50vw);perspective:1700px;overflow:hidden;touch-action:pan-y;margin-top:10px}
+#projlist.cyl .entry{--R:1150px;--th:24deg;position:absolute;left:50%;top:30px;width:min(380px,84vw);height:440px;margin:0 0 0 calc(min(380px,84vw)/-2);overflow:hidden;rotate:none;scale:none;
+ transform:translateZ(var(--R)) rotateY(calc(var(--d)*var(--th)*-1)) translateZ(calc(var(--R)*-1));transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .5s,filter .5s;opacity:.4;filter:saturate(.5) brightness(.8);backface-visibility:hidden;cursor:pointer}
+#projlist.cyl .entry.act{opacity:1;filter:none;border-color:var(--b);cursor:auto}
+.cyl-ctrl{display:flex;justify-content:center;align-items:center;gap:16px;margin:4px 0 28px;color:var(--muted)}
+.cyl-ctrl button{width:44px;height:44px;border-radius:50%;border:1px solid var(--a);background:transparent;color:var(--ink);font-size:1.2rem;cursor:pointer}
+.cyl-ctrl button:hover{background:var(--a)}
+#caseDlg{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;width:min(720px,92vw);max-height:86vh;padding:26px;overflow:auto}
+#caseDlg::backdrop{background:rgba(3,4,8,.78);backdrop-filter:blur(4px)}
+#caseDlg .x{position:sticky;float:right;top:0;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:1.3rem;cursor:pointer}
+#caseDlg h3{font:800 1.5rem var(--display);margin:0 0 4px}
+@media(prefers-reduced-motion:reduce){.stick{clip-path:none}.entry{rotate:none;scale:none}#reveal{display:none!important}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kaelan Moodley", "jobTitle": "Electrical and Electronics Engineering student", "description": "Electrical and Electronics Engineering student interested in robotics, electronics, programming and automation.", "email": "mailto:kaelanmoodley391@gmail.com", "affiliation": {"@type": "CollegeOrUniversity", "name": "Victoria University of Wellington"}, "address": {"@type": "PostalAddress", "addressLocality": "Wellington", "addressCountry": "NZ"}, "knowsAbout": ["Electrical and electronics engineering", "Robotics", "Arduino", "C/C++", "Automation"], "sameAs": ["https://github.com/Kaelan535"]}</script>
 </head>
@@ -185,6 +207,7 @@ footer{padding:100px 0 50px;scroll-margin-top:80px}
 
 <main id="top" class="wrap" aria-label="Portfolio content">
   <div class="hero">
+    <canvas id="reveal" aria-hidden="true"></canvas>
     <p class="tag"><span class="status-dot"></span> Electrical and Electronics Engineering Student <span class="tag-divider">/</span> Wellington, NZ</p>
     <h1 class="big" aria-label="Kaelan Moodley">KAELAN</h1>
     <p class="lede">I build practical solutions at the intersection of electronics, programming and automation — and I enjoy figuring out how to make them work better.</p>
@@ -218,7 +241,7 @@ footer{padding:100px 0 50px;scroll-margin-top:80px}
     <h2 class="rv"><small>Selected work</small>Projects</h2>
     <p class="section-intro rv">University engineering projects and hands-on learning. I focus on understanding how a system works, testing it properly and improving it when it does not behave as expected. Open a case study for the detail.</p>
 
-    <article class="entry rv">
+    <div id="projlist"><article class="entry rv">
       <div class="project-heading"><h3>MECA130 Maze-Navigation Robot</h3><span class="status done">Completed &middot; 100%</span></div>
       <p class="meta">University group project &middot; August 2026 &middot; C/C++ &middot; VEX IQ robotics</p>
       <p>A robot that explores a maze, avoids hazards, collects survivors and caches, reaches the goal and returns to the start by the shortest route.</p>
@@ -261,7 +284,7 @@ footer{padding:100px 0 50px;scroll-margin-top:80px}
           <dt>In progress</dt><dd><p><strong>Automated hardware test bench:</strong> reads sensor and analogue inputs, applies thresholds, reports PASS/FAIL and logs results over Serial, including disconnected-sensor and out-of-range cases.</p><p><strong>Sensor monitoring and fault alarm:</strong> detects abnormal readings, triggers visual and audible alerts, and adds alarm reset and recovery.</p></dd>
         </dl>
       </details>
-    </article>
+    </article></div>
   </section>
 
   <section id="business">
@@ -490,6 +513,115 @@ footer{padding:100px 0 50px;scroll-margin-top:80px}
   addEventListener('scroll',kick,{passive:true});
   var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if((innerWidth<640)!==S.mode)build();else kick()},200)});
   build();
+})();
+</script>
+<dialog id="caseDlg" aria-label="Project case study"></dialog>
+<script>
+(function(){
+  var root=document.documentElement,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cl=function(v,a,b){return Math.max(a,Math.min(b,v))};
+
+  /* 1. Liquid cursor reveal: a circuit-board layer revealed by the cursor */
+  var cv=document.getElementById('reveal'),hero=document.querySelector('.hero');
+  if(cv&&hero&&!rm&&matchMedia('(pointer:fine)').matches){
+    var ctx=cv.getContext('2d'),mask=document.createElement('canvas'),mx=mask.getContext('2d'),pat=document.createElement('canvas');
+    var W=0,H=0,last=null,raf=0,idle=0,seed=7;
+    function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+    function drawPattern(){
+      pat.width=W;pat.height=H;var p=pat.getContext('2d'),g=30;seed=7;
+      p.fillStyle='#0A1330';p.fillRect(0,0,W,H);p.lineCap='round';p.lineJoin='round';
+      for(var i=0;i<Math.floor(W*H/9000);i++){
+        var x=Math.floor(rnd()*W/g)*g,y=Math.floor(rnd()*H/g)*g,dx=[1,0,-1,0][Math.floor(rnd()*4)],dy=dx?0:(rnd()<.5?1:-1);
+        p.strokeStyle='rgba(31,107,255,.85)';p.lineWidth=2;p.beginPath();p.moveTo(x,y);
+        for(var k=0;k<4;k++){var L=(2+Math.floor(rnd()*5))*g;x+=dx*L;y+=dy*L;p.lineTo(x,y);var t=dx;dx=dy||(rnd()<.5?1:-1);dy=t?(rnd()<.5?1:-1):0;if(!dx&&!dy)dx=1}
+        p.stroke();p.fillStyle=rnd()<.3?'#FF9A4D':'#7FA8FF';p.beginPath();p.arc(x,y,4,0,7);p.fill();
+      }
+      for(i=0;i<Math.floor(W*H/60000);i++){
+        var rx=Math.floor(rnd()*(W-120)/g)*g,ry=Math.floor(rnd()*(H-90)/g)*g;
+        p.fillStyle='#101C42';p.strokeStyle='#FF9A4D';p.lineWidth=2;p.fillRect(rx,ry,g*2,g*1.5);p.strokeRect(rx,ry,g*2,g*1.5);
+        p.strokeStyle='rgba(255,154,77,.7)';p.lineWidth=2;for(k=0;k<4;k++){p.beginPath();p.moveTo(rx+6+k*14,ry);p.lineTo(rx+6+k*14,ry-8);p.moveTo(rx+6+k*14,ry+g*1.5);p.lineTo(rx+6+k*14,ry+g*1.5+8);p.stroke()}
+      }
+    }
+    function size(){
+      W=root.clientWidth;H=hero.offsetHeight;cv.width=mask.width=W;cv.height=mask.height=H;
+      cv.style.left=(-hero.getBoundingClientRect().left)+'px';cv.style.width=W+'px';cv.style.height=H+'px';cv.classList.add('on');drawPattern();
+    }
+    function blob(x,y,r,a){var g=mx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(255,255,255,'+a+')');g.addColorStop(1,'rgba(255,255,255,0)');mx.fillStyle=g;mx.beginPath();mx.arc(x,y,r,0,7);mx.fill()}
+    function loop(){
+      mx.globalCompositeOperation='destination-out';mx.fillStyle='rgba(0,0,0,.03)';mx.fillRect(0,0,W,H);mx.globalCompositeOperation='source-over';
+      ctx.globalCompositeOperation='copy';ctx.drawImage(pat,0,0);ctx.globalCompositeOperation='destination-in';ctx.drawImage(mask,0,0);
+      raf=(performance.now()-idle<2600)?requestAnimationFrame(loop):0;
+    }
+    hero.addEventListener('pointermove',function(e){
+      var r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+      if(y<0||y>H)return;
+      if(last){var d=Math.hypot(x-last[0],y-last[1]),n=Math.max(1,Math.floor(d/10));for(var i=1;i<=n;i++)blob(last[0]+(x-last[0])*i/n,last[1]+(y-last[1])*i/n,90+Math.min(d,60),.5)}else blob(x,y,100,.55);
+      last=[x,y];idle=performance.now();if(!raf)raf=requestAnimationFrame(loop);
+    });
+    hero.addEventListener('pointerleave',function(){last=null});
+    size();var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(size,200)});
+  }
+
+  /* 2. Clip-path reveal: the journey scene opens from a thin strip as it scrolls in */
+  var jr=document.getElementById('journey'),st=jr&&jr.querySelector('.stick');
+  function clip(){
+    if(!st)return;if(rm){st.style.setProperty('--rv',1);return}
+    var r=jr.getBoundingClientRect(),t=cl((innerHeight*.92-r.top)/(innerHeight*.78),0,1);
+    st.style.setProperty('--rv',(t*t*(3-2*t)).toFixed(3));
+  }
+  addEventListener('scroll',clip,{passive:true});addEventListener('resize',clip);clip();
+
+  /* 3. Scroll-velocity warp: cards tilt and pinch with scroll speed, then settle */
+  if(!rm){
+    var ly=scrollY,v=0,wr=0;
+    function tick(){
+      var y=scrollY,dy=y-ly;ly=y;v+=(cl(dy*.5,-14,14)-v)*.18;
+      root.style.setProperty('--v',v.toFixed(2));root.style.setProperty('--av',Math.abs(v).toFixed(2));
+      if(Math.abs(v)>.03||dy)wr=requestAnimationFrame(tick);else{wr=0;root.style.setProperty('--v',0);root.style.setProperty('--av',0)}
+    }
+    addEventListener('scroll',function(){if(!wr)wr=requestAnimationFrame(tick)},{passive:true});
+  }
+
+  /* 4. 3D carousel for projects (list layout on small screens / reduced motion) */
+  var list=document.getElementById('projlist'),dlg=document.getElementById('caseDlg');
+  if(list&&dlg){
+    var cards=[].slice.call(list.querySelectorAll('.entry')),act=0,ctrl=null,mq=matchMedia('(min-width:760px)');
+    function layout(){
+      cards.forEach(function(c,i){
+        var d=i-act;c.style.setProperty('--d',d);c.classList.toggle('act',d===0);
+        var sm=c.querySelector('summary');if(sm)sm.tabIndex=d===0?0:-1;
+      });
+      if(ctrl){ctrl.querySelector('.cnt').textContent=(act+1)+' / '+cards.length;ctrl.querySelector('.pv').disabled=act===0;ctrl.querySelector('.nx').disabled=act===cards.length-1}
+    }
+    function go(i){act=cl(i,0,cards.length-1);layout()}
+    function enable(){
+      list.classList.add('cyl');list.tabIndex=0;list.setAttribute('role','group');list.setAttribute('aria-roledescription','carousel');list.setAttribute('aria-label','Projects');
+      cards.forEach(function(c){c.classList.remove('rv');c.classList.add('in')});
+      if(!ctrl){ctrl=document.createElement('div');ctrl.className='cyl-ctrl';
+        ctrl.innerHTML='<button type="button" class="pv" aria-label="Previous project">&larr;</button><span class="cnt" aria-live="polite"></span><button type="button" class="nx" aria-label="Next project">&rarr;</button>';
+        list.after(ctrl);ctrl.querySelector('.pv').onclick=function(){go(act-1)};ctrl.querySelector('.nx').onclick=function(){go(act+1)}}
+      ctrl.hidden=false;layout();
+    }
+    function disable(){
+      list.classList.remove('cyl');list.removeAttribute('tabindex');list.removeAttribute('role');list.removeAttribute('aria-roledescription');list.removeAttribute('aria-label');
+      cards.forEach(function(c){c.classList.add('rv','in');c.style.removeProperty('--d');var sm=c.querySelector('summary');if(sm)sm.tabIndex=0});
+      if(ctrl)ctrl.hidden=true;
+    }
+    function sync(){if(mq.matches&&!rm)enable();else disable()}
+    list.addEventListener('click',function(e){
+      var sm=e.target.closest('summary');if(!list.classList.contains('cyl'))return;
+      var c=e.target.closest('.entry');if(!c)return;var i=cards.indexOf(c);
+      if(i!==act){e.preventDefault();go(i);return}
+      if(!sm)return;e.preventDefault();
+      dlg.innerHTML='<button type="button" class="x" aria-label="Close">&times;</button><h3>'+c.querySelector('h3').textContent+'</h3><p class="meta">'+c.querySelector('.meta').textContent+'</p>'+c.querySelector('dl').outerHTML;
+      dlg.showModal();dlg.querySelector('.x').onclick=function(){dlg.close()};
+    });
+    dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+    list.addEventListener('keydown',function(e){if(!list.classList.contains('cyl'))return;if(e.key==='ArrowRight'){go(act+1);e.preventDefault()}if(e.key==='ArrowLeft'){go(act-1);e.preventDefault()}});
+    var sx=null;list.addEventListener('pointerdown',function(e){sx=e.clientX});
+    list.addEventListener('pointerup',function(e){if(sx===null||!list.classList.contains('cyl'))return;var dx=e.clientX-sx;sx=null;if(Math.abs(dx)>60)go(act+(dx<0?1:-1))});
+    mq.addEventListener('change',sync);sync();
+  }
 })();
 </script>
 </body>
